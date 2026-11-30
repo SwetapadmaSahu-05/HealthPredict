@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Register | HealthPredict</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+```
+
+</head>
+
+<body>
+
+```
+<section class="register-section">
+
+    <div class="register-container">
+
+        <!-- Left Side -->
+
+        <div class="register-left">
+
+            <img src="{{ url_for('static', filename='images/register_doctor.png') }}"
+                 alt="Doctor">
+
+            <h2>Join HealthPredict</h2>
+
+            <p>
+
+                Create your account to access AI-powered disease prediction,
+                preventive healthcare recommendations, personalized health reports,
+                and track your health journey.
+
+            </p>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="register-right">
+
+            <h2>Create Account</h2>
+
+            <p>Register to get started</p>
+
+            <!-- ================= REGISTER FORM ================= -->
+
+            <form action="/register" method="POST">
+
+                <!-- Full Name -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Full Name"
+                        autocomplete="name"
+                        required>
+
+                </div>
+
+                <!-- Email -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Email Address"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+                <!-- Phone -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <input
+                        type="tel"
+                        name="phone"
+                        placeholder="Phone Number"
+                        autocomplete="tel"
+                        required>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Password"
+                        autocomplete="new-password"
+                        required>
+
+                </div>
+
+                <!-- Confirm Password -->
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirm_password"
+                        placeholder="Confirm Password"
+                        autocomplete="new-password"
+                        required>
+
+                </div>
+
+                <!-- Terms & Conditions -->
+
+                <div class="terms">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="termsCheck"
+                            name="terms"
+                            value="accepted"
+                            required>
+
+                        I agree to the
+
+                        <a href="#" id="openTerms">
+
+                            Terms & Conditions
+
+                        </a>
+
+                    </label>
+
+                </div>
+
+                <!-- Create Account Button -->
+
+                <button
+                    type="submit"
+                    class="btn primary-btn">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+            <!-- Login Link -->
+
+            <p class="login-link">
+
+                Already have an account?
+
+                <a href="/login">
+
+                    Login
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     TERMS & CONDITIONS MODAL
+=========================== -->
+
+<div id="termsModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close">&times;</span>
+
+        <h2>Terms & Conditions</h2>
+
+        <div class="terms-body">
+
+            <p>
+
+                Welcome to <strong>HealthPredict</strong>.
+                By creating an account and using this platform,
+                you agree to the following terms and conditions.
+
+            </p>
+
+            <ul>
+
+                <li>
+                    HealthPredict provides disease prediction and preventive
+                    healthcare recommendations using Machine Learning.
+                </li>
+
+                <li>
+                    The prediction results are intended only for educational
+                    and informational purposes.
+                </li>
+
+                <li>
+                    The system is not a substitute for professional medical
+                    advice, diagnosis, or treatment.
+                </li>
+
+                <li>
+                    Always consult a qualified healthcare professional before
+                    making any medical decisions.
+                </li>
+
+                <li>
+                    Users are responsible for entering accurate symptom
+                    information to improve prediction quality.
+                </li>
+
+                <li>
+                    Your personal information will be stored securely and
+                    used only for project-related functionality.
+                </li>
+
+                <li>
+                    We do not share your personal information with any third
+                    party without your permission.
+                </li>
+
+                <li>
+                    HealthPredict developers are not responsible for any
+                    medical decisions taken solely based on prediction
+                    results.
+                </li>
+
+                <li>
+                    By registering, you agree to follow these Terms &
+                    Conditions and our Privacy Policy.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JavaScript -->
+
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+```
+
+</body>
+
+</html>

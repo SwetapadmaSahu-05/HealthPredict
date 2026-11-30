@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History | HealthPredict</title>
+
+
+    <!-- Main Website CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+
+    <!-- History Page CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/history.css') }}">
+
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+
+<body class="history-page">
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="dashboard-navbar">
+
+    <div class="navbar-left">
+
+        <a href="{{ url_for('index') }}"
+           class="healthpredict-brand">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="HealthPredict Logo"
+                 class="navbar-logo">
+
+            <span class="healthpredict-name">
+                HealthPredict
+            </span>
+
+        </a>
+
+        <span class="ai-engine-navbar">
+            AI Prediction Engine
+        </span>
+
+    </div>
+
+
+    <nav class="navbar-menu">
+
+        <a href="{{ url_for('dashboard') }}">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="{{ url_for('prediction') }}">
+
+            <i class="fa-solid fa-stethoscope"></i>
+
+            Prediction
+
+        </a>
+
+
+        <a href="{{ url_for('history') }}"
+           class="active">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            History
+
+        </a>
+
+
+        <a href="{{ url_for('profile') }}">
+
+            <i class="fa-solid fa-user"></i>
+
+            Profile
+
+        </a>
+
+
+        <a href="{{ url_for('logout') }}">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+
+<main class="history-container">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="history-header">
+
+        <div>
+
+            <h1>
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                Prediction History
+
+            </h1>
+
+
+            <p>
+
+                View your previous health predictions and recommendations.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         PREDICTION HISTORY
+    ====================================================== -->
+
+    {% if predictions %}
+
+
+    <div class="history-card">
+
+        <div class="table-wrapper">
+
+
+            <table class="history-table">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            Predicted Condition
+                        </th>
+
+                        <th>
+                            Confidence
+                        </th>
+
+                        <th>
+                            Risk Level
+                        </th>
+
+                        <th>
+                            Symptoms
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+
+                <tbody>
+
+
+                    {% for prediction in predictions %}
+
+
+                    <tr>
+
+
+                        <!-- NUMBER -->
+
+                        <td>
+
+                            {{ loop.index }}
+
+                        </td>
+
+
+
+                        <!-- DISEASE -->
+
+                        <td>
+
+                            <div class="disease-name">
+
+                                <i class="fa-solid fa-notes-medical"></i>
+
+                                <span>
+
+                                    {{ prediction.disease }}
+
+                                </span>
+
+                            </div>
+
+                        </td>
+
+
+
+                        <!-- CONFIDENCE -->
+
+                        <td>
+
+                            <span class="confidence-badge">
+
+                                {{ "%.2f"|format(prediction.confidence|float) }}%
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- RISK LEVEL -->
+
+                        <td>
+
+
+                            {% set risk =
+                            prediction.risk_level|string|lower %}
+
+
+
+                            {% if "high" in risk %}
+
+
+                            <span class="risk-badge risk-high">
+
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                {{ prediction.risk_level }}
+
+                            </span>
+
+
+
+                            {% elif "medium" in risk or "moderate" in risk %}
+
+
+                            <span class="risk-badge risk-medium">
+
+                                <i class="fa-solid fa-circle-exclamation"></i>
+
+                                {{ prediction.risk_level }}
+
+                            </span>
+
+
+
+                            {% elif "low" in risk %}
+
+
+                            <span class="risk-badge risk-low">
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                {{ prediction.risk_level }}
+
+                            </span>
+
+
+
+                            {% else %}
+
+
+                            <span class="risk-badge">
+
+                                {{ prediction.risk_level }}
+
+                            </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+
+                        <!-- SYMPTOMS -->
+
+                        <td>
+
+
+                            {% if prediction.symptoms %}
+
+
+                            <div class="symptoms-list">
+
+
+                                {% for symptom in prediction.symptoms[:3] %}
+
+
+                                <span class="symptom-tag">
+
+                                    {{ symptom|replace("_", " ")|title }}
+
+                                </span>
+
+
+                                {% endfor %}
+
+
+
+                                {% if prediction.symptoms|length > 3 %}
+
+
+                                <span class="symptom-more">
+
+                                    +{{ prediction.symptoms|length - 3 }}
+
+                                    more
+
+                                </span>
+
+
+                                {% endif %}
+
+
+                            </div>
+
+
+                            {% else %}
+
+
+                            <span class="no-symptoms">
+
+                                No symptoms recorded
+
+                            </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+
+                        <!-- DATE -->
+
+                        <td>
+
+                            <span class="date-text">
+
+                                <i class="fa-regular fa-calendar"></i>
+
+                                {{ prediction.created_at }}
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- REPORT -->
+
+                        <td>
+
+                            <a href="{{ url_for('download_report') }}"
+                               class="view-btn">
+
+                                <i class="fa-solid fa-file-arrow-down"></i>
+
+                                Report
+
+                            </a>
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         NO HISTORY
+    ====================================================== -->
+
+    {% else %}
+
+
+    <div class="empty-history">
+
+
+        <div class="empty-icon">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+        </div>
+
+
+        <h2>
+
+            No Prediction History Yet
+
+        </h2>
+
+
+        <p>
+
+            You have not made any health predictions yet.
+            Start a prediction to see your history here.
+
+        </p>
+
+
+        <a href="{{ url_for('prediction') }}"
+           class="prediction-btn">
+
+            <i class="fa-solid fa-stethoscope"></i>
+
+            Make a Prediction
+
+        </a>
+
+
+    </div>
+
+
+    {% endif %}
+
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="footer">
+
+    <p>
+
+        © 2026 HealthPredict.
+        For preliminary health awareness only.
+
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>
+

@@ -1,0 +1,42 @@
+﻿Disease,Risk Level,Urgency,Hospital Visit
+Fungal infection,Low,Routine Consultation,No
+Allergy,Medium,Within 2-3 Days,If Symptoms Worsen
+GERD,Medium,Within 1 Week,If Persistent
+Chronic cholestasis,High,Within 24 Hours,Yes
+Drug Reaction,High,Within 24 Hours,Yes
+Peptic ulcer diseae,Medium,Within 2-3 Days,If Severe Pain
+AIDS,Critical,Immediate,Yes
+Diabetes,High,Within 24-48 Hours,Yes
+Gastroenteritis,Medium,Within 2 Days,If Dehydration Occurs
+Bronchial Asthma,High,Immediate if Breathing Difficulty,Yes
+Hypertension,Medium,Within 2-3 Days,Recommended
+Migraine,Medium,Within 2-3 Days,If Severe
+Cervical spondylosis,Medium,Routine Consultation,No
+Paralysis (brain hemorrhage),Critical,Emergency,Yes
+Jaundice,High,Within 24 Hours,Yes
+Malaria,High,Immediate,Yes
+Chicken pox,Medium,Within 2 Days,Usually No
+Dengue,Critical,Immediate,Yes
+Typhoid,High,Within 24 Hours,Yes
+hepatitis A,Medium,Within 2 Days,Recommended
+Hepatitis B,High,Within 24 Hours,Yes
+Hepatitis C,High,Within 24 Hours,Yes
+Hepatitis D,High,Within 24 Hours,Yes
+Hepatitis E,High,Within 24 Hours,Yes
+Alcoholic hepatitis,High,Immediate,Yes
+Tuberculosis,Critical,Immediate,Yes
+Common Cold,Low,Routine Consultation,No
+Pneumonia,Critical,Immediate,Yes
+Dimorphic hemmorhoids(piles),Medium,Within 2-3 Days,If Bleeding Persists
+Heart attack,Critical,Emergency,Yes
+Varicose veins,Medium,Routine Consultation,No
+Hypothyroidism,Medium,Within 1 Week,No
+Hyperthyroidism,High,Within 24-48 Hours,Recommended
+Hypoglycemia,Critical,Immediate,Yes
+Osteoarthristis,Medium,Routine Consultation,No
+Arthritis,Medium,Routine Consultation,No
+(vertigo) Paroymsal Positional Vertigo,Medium,Within 2 Days,If Recurrent
+Acne,Low,Routine Consultation,No
+Urinary tract infection,Medium,Within 24-48 Hours,If Severe
+Psoriasis,Medium,Routine Consultation,No
+Impetigo,Medium,Within 2 Days,Recommended

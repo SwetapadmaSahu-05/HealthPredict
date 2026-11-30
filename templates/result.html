@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result | HealthPredict</title>
+
+
+    <!-- Main Website CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+
+    <!-- Result Page CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/result.css') }}">
+
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="result-navbar">
+
+    <div class="result-navbar-container">
+
+
+        <!-- BRAND -->
+
+        <a href="{{ url_for('dashboard') }}"
+           class="result-brand">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="HealthPredict Logo"
+                 class="result-logo">
+
+            <div class="result-brand-text">
+
+                <span class="result-brand-name">
+                    HealthPredict
+                </span>
+
+                <span class="result-brand-subtitle">
+                    AI Prediction Engine
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="result-navigation">
+
+            <a href="{{ url_for('dashboard') }}">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a href="{{ url_for('prediction') }}"
+               class="active">
+
+                <i class="fa-solid fa-brain"></i>
+
+                <span>
+                    Prediction
+                </span>
+
+            </a>
+
+
+            <a href="{{ url_for('history') }}">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <span>
+                    History
+                </span>
+
+            </a>
+
+
+            <a href="{{ url_for('logout') }}"
+               class="logout-link">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN PAGE
+===================================================== -->
+
+<main class="result-page">
+
+
+    <!-- =================================================
+         INTRO
+    ================================================= -->
+
+    <section class="result-intro">
+
+        <div class="analysis-status">
+
+            <span class="status-dot"></span>
+
+            <span>
+                AI ANALYSIS COMPLETE
+            </span>
+
+        </div>
+
+
+        <h1>
+            Your Prediction Result
+        </h1>
+
+
+        <p>
+            Review the AI-generated health prediction and
+            personalized preventive healthcare information below.
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================================
+         MAIN RESULT
+    ================================================= -->
+
+    <section class="main-result-section">
+
+
+        <!-- =============================================
+             PREDICTION CARD
+        ============================================== -->
+
+        <div class="prediction-result-card">
+
+
+            <div class="prediction-card-top">
+
+
+                <div class="prediction-icon">
+
+                    <i class="fa-solid fa-stethoscope"></i>
+
+                </div>
+
+
+                <div class="prediction-title">
+
+                    <span>
+                        PREDICTED CONDITION
+                    </span>
+
+                    <h2>
+                        {{ disease_name }}
+                    </h2>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="prediction-note">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p>
+                    This prediction is generated from the
+                    symptoms you provided and is intended
+                    for preliminary health awareness.
+                </p>
+
+            </div>
+
+
+
+            <div class="confidence-section">
+
+
+                <div class="confidence-circle">
+
+                    <span>
+                        {{ confidence }}%
+                    </span>
+
+                </div>
+
+
+                <div class="confidence-content">
+
+                    <h3>
+                        Prediction Confidence
+                    </h3>
+
+                    <p>
+                        Model confidence based on the
+                        selected clinical symptoms.
+                    </p>
+
+
+                    <div class="confidence-bar">
+
+                        <div class="confidence-fill"
+                             data-confidence="{{ confidence }}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =============================================
+             VIDEO
+        ============================================== -->
+
+        <div class="result-video-card">
+
+            <video
+                id="resultVideo"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto">
+
+                <source
+                    src="{{ url_for('static', filename='videos/health.mp4') }}"
+                    type="video/mp4">
+
+                Your browser does not support the video element.
+
+            </video>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         SELECTED SYMPTOMS
+    ================================================= -->
+
+    <section class="result-section">
+
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+
+                <i class="fa-solid fa-list-check"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    INPUT DATA
+                </span>
+
+                <h2>
+                    Selected Symptoms
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="symptoms-container">
+
+
+            {% if selected_symptoms %}
+
+                {% for symptom in selected_symptoms %}
+
+                    <div class="symptom-item">
+
+                        <span class="symptom-check">
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </span>
+
+                        <span>
+                            {{ symptom.replace('_', ' ').replace('-', ' ').title() }}
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="no-symptoms">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    No symptoms were recorded.
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         UNDERSTANDING RESULT
+    ================================================= -->
+
+    <section class="result-section">
+
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    HEALTH INFORMATION
+                </span>
+
+                <h2>
+                    Understanding Your Result
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="information-grid">
+
+
+            <!-- DISEASE INFORMATION -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-notes-medical"></i>
+
+                </div>
+
+                <h3>
+                    Disease Information
+                </h3>
+
+                <p>
+                    {{ description }}
+                </p>
+
+            </div>
+
+
+
+            <!-- POSSIBLE CAUSES -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-circle-question"></i>
+
+                </div>
+
+                <h3>
+                    Possible Causes
+                </h3>
+
+                <p>
+                    {{ causes }}
+                </p>
+
+            </div>
+
+
+
+            <!-- SPECIALIST -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                </div>
+
+                <h3>
+                    Recommended Specialist
+                </h3>
+
+                <p>
+                    <strong>
+                        {{ specialist }}
+                    </strong>
+                </p>
+
+                <p>
+                    Department:
+                    {{ specialist_department }}
+                </p>
+
+                <span class="specialist-priority">
+                    {{ consultation_priority }}
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         CAUSES / RISK / PREVENTION
+    ================================================= -->
+
+    <section class="result-section">
+
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    PREVENTIVE CARE
+                </span>
+
+                <h2>
+                    Causes, Risk Factors & Prevention
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="information-grid">
+
+
+            <!-- PRIMARY CAUSE -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </div>
+
+                <h3>
+                    Primary Cause
+                </h3>
+
+                <p>
+                    {{ primary_cause }}
+                </p>
+
+            </div>
+
+
+
+            <!-- RISK FACTORS -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+                <h3>
+                    Risk Factors
+                </h3>
+
+                <p>
+                    {{ risk_factors }}
+                </p>
+
+            </div>
+
+
+
+            <!-- PREVENTION -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <h3>
+                    Prevention
+                </h3>
+
+                <p>
+                    {{ prevention }}
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         MEDICATION
+    ================================================= -->
+
+    <section class="result-section">
+
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+
+                <i class="fa-solid fa-pills"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    MEDICAL REFERENCE
+                </span>
+
+                <h2>
+                    Medication Information
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="information-grid">
+
+
+            <!-- COMMON MEDICATION -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-capsules"></i>
+
+                </div>
+
+                <h3>
+                    Common Medication
+                </h3>
+
+                <p>
+                    {{ common_medication }}
+                </p>
+
+            </div>
+
+
+
+            <!-- MEDICATION TYPE -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-prescription-bottle-medical"></i>
+
+                </div>
+
+                <h3>
+                    Medication Type
+                </h3>
+
+                <p>
+                    {{ medication_type }}
+                </p>
+
+            </div>
+
+
+
+            <!-- TYPICAL USE -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-file-medical"></i>
+
+                </div>
+
+                <h3>
+                    Typical Use
+                </h3>
+
+                <p>
+                    {{ typical_use }}
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         RISK LEVEL
+    ================================================= -->
+
+    <section class="result-section">
+
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    MEDICAL GUIDANCE
+                </span>
+
+                <h2>
+                    Risk Level & Medical Urgency
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="information-grid">
+
+
+            <!-- RISK -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-gauge-high"></i>
+
+                </div>
+
+                <h3>
+                    Risk Level
+                </h3>
+
+                <p>
+                    {{ risk_level }}
+                </p>
+
+            </div>
+
+
+
+            <!-- URGENCY -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+                <h3>
+                    Medical Urgency
+                </h3>
+
+                <p>
+                    {{ urgency }}
+                </p>
+
+            </div>
+
+
+
+            <!-- HOSPITAL -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-hospital"></i>
+
+                </div>
+
+                <h3>
+                    Hospital Visit
+                </h3>
+
+                <p>
+                    {{ hospital_visit }}
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         DIET
+    ================================================= -->
+
+    <section class="result-section">
+
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+
+                <i class="fa-solid fa-apple-whole"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    LIFESTYLE SUPPORT
+                </span>
+
+                <h2>
+                    Diet & Lifestyle Recommendations
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="information-grid">
+
+
+            <!-- DIET -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-bowl-food"></i>
+
+                </div>
+
+                <h3>
+                    Diet Plan
+                </h3>
+
+                <p>
+                    {{ diet }}
+                </p>
+
+            </div>
+
+
+
+            <!-- RECOMMENDED FOODS -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-carrot"></i>
+
+                </div>
+
+                <h3>
+                    Recommended Foods
+                </h3>
+
+                <p>
+                    {{ recommended_foods }}
+                </p>
+
+            </div>
+
+
+
+            <!-- WATER -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-glass-water"></i>
+
+                </div>
+
+                <h3>
+                    Water Intake
+                </h3>
+
+                <p>
+                    {{ water_intake }}
+                </p>
+
+            </div>
+
+
+
+            <!-- MEAL FREQUENCY -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                </div>
+
+                <h3>
+                    Meal Frequency
+                </h3>
+
+                <p>
+                    {{ meal_frequency }}
+                </p>
+
+            </div>
+
+
+
+            <!-- DIET NOTES -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-note-sticky"></i>
+
+                </div>
+
+                <h3>
+                    Diet Notes
+                </h3>
+
+                <p>
+                    {{ diet_notes }}
+                </p>
+
+            </div>
+
+
+
+            <!-- FOODS TO AVOID -->
+
+            <div class="information-card">
+
+                <div class="information-icon avoid-icon">
+
+                    <i class="fa-solid fa-ban"></i>
+
+                </div>
+
+                <h3>
+                    Foods to Avoid
+                </h3>
+
+                <p>
+                    {{ foods_to_avoid }}
+                </p>
+
+            </div>
+
+
+
+            <!-- REASON -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                </div>
+
+                <h3>
+                    Why Avoid Them?
+                </h3>
+
+                <p>
+                    {{ food_avoid_reason }}
+                </p>
+
+            </div>
+
+
+
+            <!-- ALTERNATIVES -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                </div>
+
+                <h3>
+                    Alternative Foods
+                </h3>
+
+                <p>
+                    {{ alternative_foods }}
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         MEDICATION / EXERCISE / PRECAUTIONS
+    ================================================= -->
+
+    <section class="result-section">
+
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+
+                <i class="fa-solid fa-person-running"></i>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    WELLNESS PLAN
+                </span>
+
+                <h2>
+                    Medication, Exercise & Precautions
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="information-grid">
+
+
+            <!-- MEDICATION -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-prescription-bottle-medical"></i>
+
+                </div>
+
+                <h3>
+                    Medication Guidance
+                </h3>
+
+                <p>
+                    {{ medication }}
+                </p>
+
+            </div>
+
+
+
+            <!-- EXERCISE -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-person-running"></i>
+
+                </div>
+
+                <h3>
+                    Recommended Exercise
+                </h3>
+
+
+                <div class="workout-details">
+
+                    <p>
+
+                        <strong>
+                            Exercise:
+                        </strong>
+
+                        <br>
+
+                        {{ exercise }}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Duration:
+                        </strong>
+
+                        <br>
+
+                        {{ workout_duration }}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Frequency:
+                        </strong>
+
+                        <br>
+
+                        {{ workout_frequency }}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Benefits:
+                        </strong>
+
+                        <br>
+
+                        {{ workout_benefits }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PRECAUTIONS -->
+
+            <div class="information-card">
+
+                <div class="information-icon">
+
+                    <i class="fa-solid fa-hand-holding-medical"></i>
+
+                </div>
+
+                <h3>
+                    Precautions
+                </h3>
+
+                <p>
+                    {{ precautions }}
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         DISCLAIMER
+    ================================================= -->
+
+    <section class="health-disclaimer">
+
+
+        <div class="disclaimer-icon">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+        </div>
+
+
+        <div>
+
+            <strong>
+                Important Health Notice
+            </strong>
+
+            <p>
+                This prediction is intended for preliminary
+                health awareness only. It is not a medical
+                diagnosis and should not replace consultation
+                with a qualified healthcare professional.
+                Do not start, stop, or change medication based
+                only on this result.
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         ACTION BUTTONS
+    ================================================= -->
+
+    <div class="result-actions">
+
+
+        <a href="{{ url_for('prediction') }}"
+           class="result-button primary-button">
+
+            <i class="fa-solid fa-rotate"></i>
+
+            New Prediction
+
+        </a>
+
+
+        <a href="{{ url_for('download_report') }}"
+           class="result-button secondary-button">
+
+            <i class="fa-solid fa-download"></i>
+
+            Download Report
+
+        </a>
+
+
+        <a href="{{ url_for('history') }}"
+           class="result-button secondary-button">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            View History
+
+        </a>
+
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* =================================================
+       CONFIDENCE BAR
+    ================================================= */
+
+    const confidenceFill =
+        document.querySelector(".confidence-fill");
+
+
+    if (confidenceFill) {
+
+        const confidence =
+            parseFloat(
+                confidenceFill.dataset.confidence
+            ) || 0;
+
+
+        setTimeout(function () {
+
+            confidenceFill.style.width =
+                Math.min(
+                    Math.max(
+                        confidence,
+                        0
+                    ),
+                    100
+                ) + "%";
+
+        }, 250);
+
+    }
+
+
+
+    /* =================================================
+       RESULT VIDEO
+    ================================================= */
+
+    const video =
+        document.getElementById("resultVideo");
+
+
+    if (video) {
+
+        /*
+         * Keep the video muted because browsers
+         * allow muted autoplay more reliably.
+         */
+
+        video.muted = true;
+
+
+        /*
+         * Keep autoplay enabled.
+         */
+
+        video.autoplay = true;
+
+
+        /*
+         * Keep video looping.
+         */
+
+        video.loop = true;
+
+
+        /*
+         * Start from the beginning.
+         */
+
+        video.currentTime = 0;
+
+
+        /*
+         * Function used to start the video.
+         */
+
+        function playResultVideo() {
+
+            video.play().then(function () {
+
+                console.log(
+                    "HealthPredict result video started."
+                );
+
+            }).catch(function (error) {
+
+                console.log(
+                    "Video autoplay was blocked.",
+                    error
+                );
+
+            });
+
+        }
+
+
+        /*
+         * If the video is already loaded,
+         * play it immediately.
+         */
+
+        if (video.readyState >= 2) {
+
+            playResultVideo();
+
+        }
+
+
+        /*
+         * Otherwise wait until the video
+         * has enough data to start.
+         */
+
+        video.addEventListener(
+            "loadeddata",
+            playResultVideo,
+            { once: true }
+        );
+
+
+        /*
+         * Try again when the video metadata
+         * has loaded.
+         */
+
+        video.addEventListener(
+            "loadedmetadata",
+            function () {
+
+                if (video.paused) {
+
+                    playResultVideo();
+
+                }
+
+            },
+            { once: true }
+        );
+
+
+        /*
+         * If the browser pauses the video,
+         * try to resume it.
+         */
+
+        video.addEventListener(
+            "pause",
+            function () {
+
+                /*
+                 * Do not force playback if the
+                 * user intentionally interacts with
+                 * the video controls.
+                 */
+
+                if (!video.ended) {
+
+                    setTimeout(function () {
+
+                        if (video.paused) {
+
+                            playResultVideo();
+
+                        }
+
+                    }, 300);
+
+                }
+
+            }
+        );
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>

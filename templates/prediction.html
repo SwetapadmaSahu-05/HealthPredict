@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Prediction Engine - HealthPredict</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Prediction CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/prediction.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+====================================================== -->
+
+<header class="dashboard-navbar">
+
+    <div class="navbar-left">
+
+        <!-- LOGO -->
+        <a href="{{ url_for('index') }}"
+           class="healthpredict-brand">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="HealthPredict Logo"
+                 class="navbar-logo">
+
+            <span class="healthpredict-name">
+                HealthPredict
+            </span>
+
+        </a>
+
+        <!-- AI ENGINE NAME -->
+        <span class="ai-engine-navbar">
+            AI Prediction Engine
+        </span>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar-menu">
+
+        <a href="{{ url_for('dashboard') }}">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('prediction') }}"
+           class="active">
+            <i class="fa-solid fa-stethoscope"></i>
+            Prediction
+        </a>
+
+        <a href="{{ url_for('history') }}">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            History
+        </a>
+
+        <a href="{{ url_for('profile') }}">
+            <i class="fa-solid fa-user"></i>
+            Profile
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+====================================================== -->
+
+<main class="prediction-page">
+
+    <!-- PAGE HEADER -->
+    <section class="prediction-header">
+
+        <div class="prediction-header-content">
+
+            <span class="section-label">
+                AI HEALTH ANALYSIS
+            </span>
+
+            <h1>
+                AI Disease Prediction
+            </h1>
+
+            <p>
+                Select the symptoms you are experiencing
+                and our machine learning model will analyze
+                the selected symptoms to provide a preliminary
+                disease prediction.
+            </p>
+
+        </div>
+
+        <!-- DOCTOR IMAGE -->
+        <div class="prediction-doctor">
+
+            <img src="{{ url_for('static', filename='images/prediction_doctor.png') }}"
+                 alt="Healthcare Professional">
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         PREDICTION CONTAINER
+    ================================================== -->
+
+    <section class="prediction-container">
+
+        <!-- SYMPTOM SELECTION -->
+        <div class="symptom-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <div>
+                    <h2>Select Your Symptoms</h2>
+
+                    <p>
+                        Choose all symptoms that apply to you.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH SYMPTOMS -->
+            <div class="symptom-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchSymptom"
+                    placeholder="Search symptoms..."
+                    autocomplete="off">
+
+            </div>
+
+
+            <!-- SELECTED SYMPTOMS -->
+            <div class="selected-section">
+
+                <h3>Selected Symptoms</h3>
+
+                <div id="selectedSymptoms"
+                     class="selected-result-symptoms">
+
+                    <span class="no-symptoms">
+                        No symptoms selected
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SYMPTOM FORM -->
+            <form
+                action="{{ url_for('predict') }}"
+                method="POST"
+                id="predictionForm">
+
+                <div class="symptom-list"
+                     id="symptomList">
+
+                    {% if symptom_columns %}
+
+                        {% for symptom in symptom_columns %}
+
+                        <label class="symptom-option">
+
+                            <input
+                                type="checkbox"
+                                name="symptoms"
+                                value="{{ symptom }}">
+
+                            <span class="custom-checkbox">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+
+                            <span class="symptom-name">
+                                {{ symptom.replace('_', ' ').replace('-', ' ') | title }}
+                            </span>
+
+                        </label>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="no-symptoms-available">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                            <p>
+                                Symptoms could not be loaded.
+                                Please check your Training.csv
+                                and symptom_columns.pkl files.
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- PREDICT BUTTON -->
+                <div class="prediction-action">
+
+                    <button
+                        type="submit"
+                        class="btn primary-btn"
+                        id="predictBtn"
+                        {% if not symptom_columns %}disabled{% endif %}>
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        Predict Disease
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- AI INFORMATION CARD -->
+        <aside class="ai-information-card">
+
+            <div class="ai-card-header">
+
+                <div class="ai-card-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+
+                <div>
+                    <h2>AI Prediction Engine</h2>
+
+                    <p>
+                        Machine Learning Based Analysis
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="ai-card-body">
+
+                <!-- MODEL -->
+                <div class="ai-feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-tree"></i>
+                    </div>
+
+                    <div>
+                        <h3>Random Forest</h3>
+
+                        <p>
+                            Uses a trained Random Forest
+                            machine learning model for
+                            symptom-based prediction.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- SYMPTOM ANALYSIS -->
+                <div class="ai-feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+
+                    <div>
+                        <h3>Clinical Symptom Analysis</h3>
+
+                        <p>
+                            Analyzes the selected symptom
+                            pattern from the trained dataset.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- DISEASE -->
+                <div class="ai-feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-virus"></i>
+                    </div>
+
+                    <div>
+                        <h3>Disease Prediction</h3>
+
+                        <p>
+                            Provides a preliminary prediction
+                            based on the selected symptoms.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- DIET -->
+                <div class="ai-feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+
+                    <div>
+                        <h3>Diet Recommendations</h3>
+
+                        <p>
+                            Provides general diet information
+                            related to the predicted disease.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- WORKOUT -->
+                <div class="ai-feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-person-walking"></i>
+                    </div>
+
+                    <div>
+                        <h3>Exercise Guidance</h3>
+
+                        <p>
+                            Displays general exercise and
+                            lifestyle information.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- MEDICATION -->
+                <div class="ai-feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-pills"></i>
+                    </div>
+
+                    <div>
+                        <h3>Medication Guidance</h3>
+
+                        <p>
+                            Provides general educational
+                            information and encourages
+                            professional consultation.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- SPECIALIST -->
+                <div class="ai-feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+
+                    <div>
+                        <h3>Recommended Specialist</h3>
+
+                        <p>
+                            Suggests an appropriate healthcare
+                            specialist for further evaluation.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- PREVENTION -->
+                <div class="ai-feature">
+
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+
+                    <div>
+                        <h3>Preventive Tips</h3>
+
+                        <p>
+                            Provides general preventive and
+                            healthy lifestyle information.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+
+    <!-- =================================================
+         INFORMATION / DISCLAIMER
+    ================================================== -->
+
+    <section class="prediction-notice">
+
+        <div class="notice-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+
+        <div class="notice-content">
+
+            <h3>Important Information</h3>
+
+            <p>
+                This system is designed as an educational
+                and preliminary health-awareness tool.
+                The prediction is generated by a machine
+                learning model based on the selected symptoms.
+                It is not a medical diagnosis.
+            </p>
+
+            <p>
+                Please consult a qualified healthcare
+                professional for proper diagnosis,
+                treatment, medication, and personalized
+                dietary advice.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+
+</body>
+</html>

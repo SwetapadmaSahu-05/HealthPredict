@@ -1,0 +1,1322 @@
+
+/* =========================================================
+   HEALTHPREDICT RESULT PAGE
+========================================================= */
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.result-page {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 45px 35px 70px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.result-navbar {
+    width: 100%;
+    background: #17233f;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+.result-navbar-container {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 82px;
+    margin: 0 auto;
+    padding: 0 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.result-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+
+.result-logo {
+    width: 58px !important;
+    height: 58px !important;
+    max-width: 58px !important;
+    min-width: 58px !important;
+
+    object-fit: contain;
+    display: block !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    flex: 0 0 58px;
+}
+
+
+.result-brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.2;
+}
+
+
+.result-brand-name {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+
+.result-brand-subtitle {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+
+    margin-top: 3px;
+
+    opacity: 0.92;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.result-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.result-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 15px;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.result-navigation a i {
+    font-size: 15px;
+}
+
+
+.result-navigation a:hover {
+    background: rgba(255, 255, 255, 0.09);
+    transform: translateY(-1px);
+}
+
+
+.result-navigation a.active {
+    background: #7d294b;
+}
+
+
+.result-navigation a.logout-link {
+    margin-left: 5px;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.result-intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+
+.analysis-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 17px;
+
+    border-radius: 30px;
+
+    background: #f1e8ee;
+    color: #7d294b;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 0.7px;
+
+    margin-bottom: 16px;
+}
+
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+
+    background: #5c8a68;
+
+    border-radius: 50%;
+
+    display: inline-block;
+}
+
+
+.result-intro h1 {
+    margin: 0;
+
+    color: #17233f;
+
+    font-size: 38px;
+    font-weight: 800;
+
+    line-height: 1.2;
+}
+
+
+.result-intro p {
+    margin: 12px auto 0;
+
+    max-width: 720px;
+
+    color: #596579;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   MAIN RESULT SECTION
+========================================================= */
+
+.main-result-section {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 28px;
+
+    align-items: stretch;
+
+    margin-bottom: 38px;
+}
+
+
+/* =========================================================
+   PREDICTION RESULT CARD
+========================================================= */
+
+.prediction-result-card {
+    min-height: 390px;
+
+    background: #ffffff;
+
+    border: 1px solid #e3e0e4;
+
+    border-radius: 20px;
+
+    padding: 35px 40px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 8px 25px rgba(23, 35, 63, 0.08);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   PREDICTION TOP
+========================================================= */
+
+.prediction-card-top {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    margin-bottom: 22px;
+
+    width: 100%;
+}
+
+
+.prediction-icon {
+    width: 68px;
+    height: 68px;
+
+    min-width: 68px;
+
+    border-radius: 16px;
+
+    background: #f3e7ed;
+    color: #7d294b;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.prediction-icon i {
+    font-size: 28px;
+}
+
+
+.prediction-title {
+    width: 100%;
+    text-align: center;
+}
+
+
+.prediction-title span {
+    display: block;
+
+    color: #7d294b;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 7px;
+}
+
+
+.prediction-title h2 {
+    margin: 0;
+
+    color: #17233f;
+
+    font-size: 30px;
+    font-weight: 800;
+
+    line-height: 1.25;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   PREDICTION NOTE
+========================================================= */
+
+.prediction-note {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 90%;
+
+    padding: 16px 20px;
+
+    border-radius: 12px;
+
+    background: #f5f7fb;
+
+    margin: 0 auto 25px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+}
+
+
+.prediction-note i {
+    color: #7d294b;
+
+    font-size: 17px;
+
+    flex-shrink: 0;
+}
+
+
+.prediction-note p {
+    margin: 0;
+
+    color: #596579;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   CONFIDENCE SECTION
+========================================================= */
+
+.confidence-section {
+    width: 90%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    margin: 0 auto;
+}
+
+
+.confidence-circle {
+    width: 105px;
+    height: 105px;
+
+    min-width: 105px;
+
+    border-radius: 50%;
+
+    background: #f1e5eb;
+
+    border: 7px solid #7d294b;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+}
+
+
+.confidence-circle span {
+    color: #7d294b;
+
+    font-size: 21px;
+    font-weight: 800;
+}
+
+
+.confidence-content {
+    width: 100%;
+    text-align: center;
+}
+
+
+.confidence-content h3 {
+    margin: 0 0 7px;
+
+    color: #17233f;
+
+    font-size: 19px;
+    font-weight: 750;
+
+    text-align: center;
+}
+
+
+.confidence-content p {
+    margin: 0 auto 14px;
+
+    color: #667085;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   CONFIDENCE BAR
+========================================================= */
+
+.confidence-bar {
+    width: 80%;
+
+    height: 11px;
+
+    background: #e9eaf0;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin: 0 auto;
+}
+
+
+.confidence-fill {
+    width: 0;
+
+    height: 100%;
+
+    background: #7d294b;
+
+    border-radius: 20px;
+
+    transition: width 1s ease;
+}
+
+
+/* =========================================================
+   VIDEO
+========================================================= */
+
+.result-video-card {
+    width: 100%;
+
+    min-height: 390px;
+
+    background: #17233f;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(23, 35, 63, 0.10);
+
+    position: relative;
+}
+
+
+.result-video-card video {
+    width: 100%;
+    height: 100%;
+
+    min-height: 390px;
+
+    display: block;
+
+    object-fit: cover;
+
+    background: #17233f;
+}
+
+
+/* =========================================================
+   GENERAL SECTION
+========================================================= */
+
+.result-section {
+    width: 100%;
+
+    margin-bottom: 42px;
+}
+
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.section-heading {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 22px;
+}
+
+
+.section-icon {
+    width: 55px;
+    height: 55px;
+
+    min-width: 55px;
+
+    border-radius: 14px;
+
+    background: #f3e7ed;
+    color: #7d294b;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.section-icon i {
+    font-size: 22px;
+}
+
+
+.section-heading span {
+    display: block;
+
+    color: #7d294b;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 5px;
+}
+
+
+.section-heading h2 {
+    margin: 0;
+
+    color: #17233f;
+
+    font-size: 28px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   SYMPTOMS
+========================================================= */
+
+.symptoms-container {
+    width: 100%;
+
+    min-height: 95px;
+
+    padding: 24px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #e3e0e4;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 5px 18px rgba(23, 35, 63, 0.05);
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 13px;
+}
+
+
+.symptom-item {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 11px 16px;
+
+    background: #f5f0f3;
+
+    border: 1px solid #eadde3;
+
+    border-radius: 25px;
+
+    color: #17233f;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+.symptom-check {
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    background: #5c8a68;
+    color: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.symptom-check i {
+    font-size: 11px;
+}
+
+
+.no-symptoms {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    color: #667085;
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   INFORMATION GRID
+========================================================= */
+
+.information-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+
+/* =========================================================
+   INFORMATION CARD
+========================================================= */
+
+.information-card {
+    background: #ffffff;
+
+    border: 1px solid #e3e0e4;
+
+    border-radius: 17px;
+
+    padding: 27px;
+
+    min-height: 210px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 5px 18px rgba(23, 35, 63, 0.05);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.information-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 9px 25px rgba(23, 35, 63, 0.09);
+}
+
+
+/* =========================================================
+   INFORMATION ICON
+========================================================= */
+
+.information-icon {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 13px;
+
+    background: #f3e7ed;
+    color: #7d294b;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+}
+
+
+.information-icon i {
+    font-size: 21px;
+}
+
+
+.information-card h3 {
+    margin: 0 0 11px;
+
+    color: #17233f;
+
+    font-size: 19px;
+    font-weight: 750;
+}
+
+
+.information-card p {
+    margin: 0;
+
+    color: #5f6b7d;
+
+    font-size: 15px;
+
+    line-height: 1.75;
+}
+
+
+/* =========================================================
+   AVOID ICON
+========================================================= */
+
+.avoid-icon {
+    background: #f7ecec;
+    color: #8a4141;
+}
+
+
+/* =========================================================
+   FOODS TO AVOID
+========================================================= */
+
+.foods-avoid-list {
+    margin-top: 12px;
+}
+
+
+.foods-avoid-list p {
+    margin: 0 0 10px;
+
+    color: #5f6b7d;
+
+    font-size: 15px;
+
+    line-height: 1.75;
+}
+
+
+.foods-avoid-list p:last-child {
+    margin-bottom: 0;
+}
+
+
+.foods-avoid-list strong {
+    color: #17233f;
+
+    font-weight: 700;
+}
+
+
+.foods-avoid-reason {
+    margin-top: 12px !important;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #eee5e8;
+}
+
+
+.foods-avoid-alternative {
+    margin-top: 10px !important;
+}
+
+
+.foods-avoid-alternative strong {
+    color: #5c8a68;
+}
+
+
+/* =========================================================
+   WORKOUT DETAILS
+========================================================= */
+
+.workout-details {
+    margin-top: 12px;
+}
+
+
+.workout-details p {
+    margin: 0 0 10px;
+
+    color: #5f6b7d;
+
+    font-size: 15px;
+
+    line-height: 1.75;
+}
+
+
+.workout-details p:last-child {
+    margin-bottom: 0;
+}
+
+
+.workout-details strong {
+    color: #17233f;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   SPECIALIST CARD
+========================================================= */
+
+.specialist-priority {
+    display: inline-block;
+
+    margin-top: 12px;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: #f3e7ed;
+
+    color: #7d294b;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   DISCLAIMER
+========================================================= */
+
+.health-disclaimer {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    width: 100%;
+
+    padding: 24px 27px;
+
+    box-sizing: border-box;
+
+    background: #fff8ed;
+
+    border: 1px solid #f1dfbe;
+
+    border-radius: 16px;
+
+    margin-bottom: 35px;
+}
+
+
+.disclaimer-icon {
+    width: 48px;
+    height: 48px;
+
+    min-width: 48px;
+
+    border-radius: 12px;
+
+    background: #f2dfba;
+    color: #8a6427;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.disclaimer-icon i {
+    font-size: 20px;
+}
+
+
+.health-disclaimer strong {
+    display: block;
+
+    color: #654c21;
+
+    font-size: 18px;
+
+    margin-bottom: 7px;
+}
+
+
+.health-disclaimer p {
+    margin: 0;
+
+    color: #6e5d3e;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.result-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    padding-top: 5px;
+}
+
+
+.result-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-width: 175px;
+
+    padding: 14px 23px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+
+    box-sizing: border-box;
+}
+
+
+.result-button:hover {
+    transform: translateY(-2px);
+}
+
+
+.primary-button {
+    background: #7d294b;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 15px rgba(125, 41, 75, 0.18);
+}
+
+
+.primary-button:hover {
+    background: #68213e;
+}
+
+
+.secondary-button {
+    background: #ffffff;
+
+    color: #17233f;
+
+    border: 1px solid #d9dce3;
+}
+
+
+.secondary-button:hover {
+    background: #f5f6f9;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .result-page {
+        padding: 40px 25px 60px;
+    }
+
+
+    .result-navigation a span {
+        display: none;
+    }
+
+
+    .result-navigation a {
+        padding: 12px;
+    }
+
+
+    .information-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .result-navbar-container {
+        min-height: 75px;
+
+        padding: 0 18px;
+    }
+
+
+    .result-brand-subtitle {
+        display: none;
+    }
+
+
+    .result-brand-name {
+        font-size: 20px;
+    }
+
+
+    .result-logo {
+        width: 50px !important;
+        height: 50px !important;
+
+        max-width: 50px !important;
+        min-width: 50px !important;
+
+        flex-basis: 50px;
+    }
+
+
+    .result-page {
+        padding: 32px 18px 50px;
+    }
+
+
+    .result-intro h1 {
+        font-size: 31px;
+    }
+
+
+    .result-intro p {
+        font-size: 15px;
+    }
+
+
+    /* =====================================================
+       PREDICTION + VIDEO
+    ===================================================== */
+
+    .main-result-section {
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+    }
+
+
+    .prediction-result-card {
+        min-height: auto;
+
+        padding: 30px 25px;
+    }
+
+
+    .prediction-note {
+        width: 100%;
+    }
+
+
+    .confidence-section {
+        width: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    .confidence-content {
+        width: 100%;
+
+        text-align: center;
+    }
+
+
+    .confidence-bar {
+        width: 85%;
+    }
+
+
+    .result-video-card {
+        min-height: 300px;
+    }
+
+
+    .result-video-card video {
+        min-height: 300px;
+    }
+
+
+    .information-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 520px) {
+
+    .result-navigation {
+        gap: 3px;
+    }
+
+
+    .result-navigation a {
+        padding: 9px;
+    }
+
+
+    .result-navigation a i {
+        font-size: 15px;
+    }
+
+
+    .result-brand-name {
+        font-size: 18px;
+    }
+
+
+    .result-intro h1 {
+        font-size: 27px;
+    }
+
+
+    .prediction-card-top {
+        align-items: center;
+
+        gap: 14px;
+    }
+
+
+    .prediction-icon {
+        width: 55px;
+        height: 55px;
+
+        min-width: 55px;
+    }
+
+
+    .prediction-icon i {
+        font-size: 23px;
+    }
+
+
+    .prediction-title h2 {
+        font-size: 24px;
+    }
+
+
+    .confidence-circle {
+        width: 95px;
+        height: 95px;
+
+        min-width: 95px;
+    }
+
+
+    .information-card {
+        padding: 23px;
+    }
+
+
+    .health-disclaimer {
+        padding: 20px;
+    }
+
+
+    .result-button {
+        width: 100%;
+    }
+
+
+    /* =====================================================
+       MOBILE WORKOUT
+    ===================================================== */
+
+    .workout-details p {
+        font-size: 14px;
+
+        line-height: 1.7;
+    }
+
+
+    /* =====================================================
+       MOBILE FOODS TO AVOID
+    ===================================================== */
+
+    .foods-avoid-list p {
+        font-size: 14px;
+
+        line-height: 1.7;
+    }
+}
+

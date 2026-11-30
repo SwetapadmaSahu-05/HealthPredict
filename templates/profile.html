@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | HealthPredict</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Profile CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/profile.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+
+<!-- NAVBAR -->
+<header class="profile-navbar-header">
+    <div class="profile-navbar-container">
+
+        <nav class="profile-navbar">
+
+            <!-- Logo -->
+            <a href="{{ url_for('index') }}" class="profile-navbar-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="HealthPredict Logo">
+                <span>HealthPredict</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <ul class="profile-nav-menu">
+
+                <li>
+                    <a href="{{ url_for('index') }}">Home</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('prediction') }}">Disease Prediction</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('recommendation') }}">Recommendations</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('contact') }}">Contact</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('profile') }}" class="active">Profile</a>
+                </li>
+
+            </ul>
+
+            <!-- Action Buttons -->
+            <div class="profile-nav-actions">
+
+                <a href="{{ url_for('dashboard') }}" class="profile-dashboard-btn">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="profile-logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
+        </nav>
+
+    </div>
+</header>
+
+
+
+<!-- PROFILE PAGE -->
+
+<main class="profile-page">
+
+    <div class="container">
+
+        <!-- PAGE HEADING -->
+
+        <div class="profile-heading">
+
+            <div>
+                <span class="profile-tag">
+                    MY ACCOUNT
+                </span>
+
+                <h1>My Profile</h1>
+
+                <p>
+                    Manage and view your personal account information.
+                </p>
+            </div>
+
+            <div class="profile-heading-icon">
+                <i class="fa-solid fa-user-circle"></i>
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE CONTENT -->
+
+        <div class="profile-layout">
+
+            <!-- LEFT PROFILE CARD -->
+
+            <section class="profile-card">
+
+                <div class="profile-cover"></div>
+
+                <div class="profile-avatar" id="profileAvatar">
+                    {{ user['name'][0]|upper if user['name'] else 'U' }}
+                </div>
+
+                <h2>{{ user['name'] }}</h2>
+
+                <p class="profile-email">
+                    {{ user['email'] }}
+                </p>
+
+                <span class="account-status">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Registered User
+                </span>
+
+                <div class="profile-card-divider"></div>
+
+                <div class="profile-card-info">
+
+                    <div>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Member Since</span>
+                    </div>
+
+                    <strong>
+                        {{ user['created_at'] or 'Not available' }}
+                    </strong>
+
+                </div>
+
+                <div class="profile-card-info">
+
+                    <div>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Account Status</span>
+                    </div>
+
+                    <strong class="status-active">
+                        Active
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT DETAILS SECTION -->
+
+            <section class="profile-details">
+
+                <div class="details-header">
+
+                    <div>
+                        <h2>Personal Information</h2>
+
+                        <p>
+                            Your registered account details.
+                        </p>
+                    </div>
+
+                    <i class="fa-solid fa-id-card"></i>
+
+                </div>
+
+
+                <!-- NAME -->
+
+                <div class="detail-item">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="detail-text">
+                        <span>Full Name</span>
+                        <h3>{{ user['name'] }}</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="detail-item">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div class="detail-text">
+                        <span>Email Address</span>
+                        <h3>{{ user['email'] }}</h3>
+                    </div>
+
+                    <button type="button"
+                            class="copy-btn"
+                            id="copyEmail"
+                            data-email="{{ user['email'] }}"
+                            title="Copy email">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- USER ID -->
+
+                <div class="detail-item">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-fingerprint"></i>
+                    </div>
+
+                    <div class="detail-text">
+                        <span>Account ID</span>
+                        <h3>#{{ user['id'] }}</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- JOIN DATE -->
+
+                <div class="detail-item">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div class="detail-text">
+                        <span>Registration Date</span>
+                        <h3>{{ user['created_at'] or 'Not available' }}</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY INFORMATION -->
+
+                <div class="security-notice">
+
+                    <div class="security-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+
+                    <div>
+                        <h3>Your Account is Secure</h3>
+
+                        <p>
+                            Your account information is protected.
+                            Your password is never displayed on this page.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- BOTTOM ACTION -->
+
+        <div class="profile-footer">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="profile-back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               class="profile-logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <div class="container">
+        <p>
+            © 2026 HealthPredict. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+
+
+<!-- JavaScript -->
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Verify OTP | HealthPredict</title>
+
+    <!-- Global CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Page CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/verify_otp.css') }}">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<section class="otp-section">
+
+    <div class="otp-container">
+
+        <!-- ================= LEFT SIDE ================= -->
+
+        <div class="otp-left">
+
+            <img src="{{ url_for('static', filename='images/verify_otp.png') }}"
+                 alt="OTP Verification">
+
+            <h2>Email Verification</h2>
+
+            <p>
+
+                We've sent a 6-digit One-Time Password (OTP)
+                to your registered email address.
+
+                Please enter the OTP below to verify your identity.
+
+            </p>
+
+        </div>
+
+        <!-- ================= RIGHT SIDE ================= -->
+
+        <div class="otp-right">
+
+            <h2>Verify OTP</h2>
+
+            <p>
+
+                Enter the 6-digit code sent to your email.
+
+            </p>
+
+            <form action="/verify-otp" method="POST">
+
+                <!-- OTP BOXES -->
+
+                <div class="otp-boxes">
+
+                    <input type="text" maxlength="1" class="otp-input" required>
+
+                    <input type="text" maxlength="1" class="otp-input" required>
+
+                    <input type="text" maxlength="1" class="otp-input" required>
+
+                    <input type="text" maxlength="1" class="otp-input" required>
+
+                    <input type="text" maxlength="1" class="otp-input" required>
+
+                    <input type="text" maxlength="1" class="otp-input" required>
+
+                </div>
+
+                <!-- TIMER -->
+
+                <p class="timer">
+
+                    Resend OTP in
+
+                    <span id="countdown">
+
+                        30
+
+                    </span>
+
+                    sec
+
+                </p>
+
+                <!-- RESEND -->
+
+                <p class="resend">
+
+                    Didn't receive the OTP?
+
+                    <a href="/forgot-password"
+                       id="resendBtn">
+
+                        Resend OTP
+
+                    </a>
+
+                </p>
+
+                <!-- BUTTON -->
+
+                <button type="submit"
+                        class="btn primary-btn">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Verify OTP
+
+                </button>
+
+            </form>
+
+            <!-- BACK -->
+
+            <p class="back-login">
+
+                <a href="/login">
+
+                    ← Back to Login
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/verify_otp.js') }}"></script>
+
+</body>
+
+</html>

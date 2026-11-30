@@ -1,0 +1,42 @@
+Disease,Specialist,Department,Consultation Priority
+Fungal infection,Dermatologist,Dermatology,Low
+Allergy,Allergist / Immunologist,Allergy & Immunology,Medium
+GERD,Gastroenterologist,Gastroenterology,Medium
+Chronic cholestasis,Gastroenterologist,Gastroenterology,High
+Drug Reaction,General Physician,General Medicine,Medium
+Peptic ulcer diseae,Gastroenterologist,Gastroenterology,Medium
+AIDS,Infectious Disease Specialist,Infectious Diseases,High
+Diabetes,Endocrinologist,Endocrinology,High
+Gastroenteritis,Gastroenterologist,Gastroenterology,Medium
+Bronchial Asthma,Pulmonologist,Pulmonology,High
+Hypertension,Cardiologist,Cardiology,Medium
+Migraine,Neurologist,Neurology,Medium
+Cervical spondylosis,Orthopedic Specialist,Orthopedics,Medium
+Paralysis (brain hemorrhage),Neurologist,Neurology,Critical
+Jaundice,Gastroenterologist,Gastroenterology,High
+Malaria,Infectious Disease Specialist,Infectious Diseases,High
+Chicken pox,Dermatologist,Dermatology,Medium
+Dengue,General Physician,General Medicine,High
+Typhoid,General Physician,General Medicine,High
+hepatitis A,Gastroenterologist,Gastroenterology,Medium
+Hepatitis B,Gastroenterologist,Gastroenterology,High
+Hepatitis C,Gastroenterologist,Gastroenterology,High
+Hepatitis D,Gastroenterologist,Gastroenterology,High
+Hepatitis E,Gastroenterologist,Gastroenterology,High
+Alcoholic hepatitis,Gastroenterologist,Gastroenterology,High
+Tuberculosis,Pulmonologist,Pulmonology,Critical
+Common Cold,General Physician,General Medicine,Low
+Pneumonia,Pulmonologist,Pulmonology,High
+Dimorphic hemmorhoids(piles),General Surgeon,General Surgery,Medium
+Heart attack,Cardiologist,Cardiology,Critical
+Varicose veins,Vascular Surgeon,Vascular Surgery,Medium
+Hypothyroidism,Endocrinologist,Endocrinology,Medium
+Hyperthyroidism,Endocrinologist,Endocrinology,High
+Hypoglycemia,Endocrinologist,Endocrinology,High
+Osteoarthristis,Orthopedic Specialist,Orthopedics,Medium
+Arthritis,Rheumatologist,Rheumatology,Medium
+(vertigo) Paroymsal  Positional Vertigo,ENT Specialist,Otorhinolaryngology (ENT),Medium
+Acne,Dermatologist,Dermatology,Low
+Urinary tract infection,Urologist,Urology,Medium
+Psoriasis,Dermatologist,Dermatology,Medium
+Impetigo,Dermatologist,Dermatology,Medium

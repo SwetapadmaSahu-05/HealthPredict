@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HealthPredict | Early Disease Prediction System</title>
+
+<!-- Main CSS -->
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+<!-- Home CSS -->
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/home.css') }}">
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+====================================================== -->
+
+<header class="header">
+
+    <div class="container">
+
+        <nav class="navbar">
+
+
+            <!-- LOGO -->
+
+            <a href="{{ url_for('index') }}" class="logo">
+
+                <img
+                    src="{{ url_for('static', filename='images/logo.png') }}"
+                    alt="HealthPredict Logo">
+
+                <span>HealthPredict</span>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <ul class="nav-menu">
+
+                <li>
+                    <a href="{{ url_for('index') }}"
+                       class="active">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('prediction') }}">
+                        Disease Prediction
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('recommendation') }}">
+                        Recommendations
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('contact') }}">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <!-- NAVIGATION BUTTONS -->
+
+            <div class="nav-buttons">
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="btn secondary-btn">
+
+                    Login
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('register') }}"
+                    class="btn primary-btn">
+
+                    Register
+
+                </a>
+
+            </div>
+
+
+            <!-- MOBILE MENU -->
+
+            <div class="menu-toggle">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </div>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO SECTION
+====================================================== -->
+
+<section class="hero">
+
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+
+    <div class="container hero-container">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="hero-content">
+
+
+            <span class="hero-tag">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                AI Powered Healthcare
+
+            </span>
+
+
+            <h1>
+
+                Predict Diseases Early
+
+                <br>
+
+                <span>Live Healthier Every Day</span>
+
+            </h1>
+
+
+            <p>
+
+                Our intelligent healthcare recommendation system analyzes
+                clinical symptoms and predicts possible diseases using
+                Machine Learning. It also provides personalized diet,
+                medications, workouts, precautions, and specialist
+                recommendations to promote preventive healthcare.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a
+                    href="{{ url_for('prediction') }}"
+                    class="btn primary-btn">
+
+                    Predict Disease
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('about') }}"
+                    class="btn secondary-btn">
+
+                    Learn More
+
+                </a>
+
+            </div>
+
+
+            <!-- HERO STATISTICS -->
+
+            <div class="hero-stats">
+
+
+                <div class="stat-box">
+
+                    <h2>50+</h2>
+
+                    <span>Diseases</span>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <h2>ML</h2>
+
+                    <span>Powered</span>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <h2>24/7</h2>
+
+                    <span>Access</span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="hero-image">
+
+
+            <img
+                src="{{ url_for('static', filename='images/doctor.png') }}"
+                alt="Healthcare Doctor">
+
+
+            <!-- FLOATING CARD 1 -->
+
+            <div class="floating-card card-one">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+                <div>
+
+                    <h4>Expert Specialists</h4>
+
+                    <p>Trusted Medical Guidance</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FLOATING CARD 2 -->
+
+            <div class="floating-card card-two">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                <div>
+
+                    <h4>Preventive Care</h4>
+
+                    <p>Personalized Recommendations</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     OUR SERVICES
+====================================================== -->
+
+<section class="services">
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <span class="section-tag">
+                Our Services
+            </span>
+
+            <h2>
+                Smart Healthcare Solutions
+            </h2>
+
+            <p>
+
+                Our intelligent healthcare platform helps you detect
+                diseases early and provides personalized recommendations
+                for a healthier lifestyle.
+
+            </p>
+
+        </div>
+
+
+        <div class="service-grid">
+
+
+            <!-- SERVICE 1 -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-stethoscope"></i>
+
+                </div>
+
+                <h3>
+                    Disease Prediction
+                </h3>
+
+                <p>
+
+                    Predict diseases accurately using Machine Learning
+                    based on your symptoms.
+
+                </p>
+
+            </div>
+
+
+            <!-- SERVICE 2 -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                </div>
+
+                <h3>
+                    Specialist Recommendation
+                </h3>
+
+                <p>
+
+                    Find the right specialist for your predicted disease.
+
+                </p>
+
+            </div>
+
+
+            <!-- SERVICE 3 -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-pills"></i>
+
+                </div>
+
+                <h3>
+                    Medication Guidance
+                </h3>
+
+                <p>
+
+                    View commonly prescribed medications and important
+                    precautions.
+
+                </p>
+
+            </div>
+
+
+            <!-- SERVICE 4 -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-apple-whole"></i>
+
+                </div>
+
+                <h3>
+                    Diet Recommendation
+                </h3>
+
+                <p>
+
+                    Personalized healthy diet suggestions according to
+                    the predicted disease.
+
+                </p>
+
+            </div>
+
+
+            <!-- SERVICE 5 -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-person-running"></i>
+
+                </div>
+
+                <h3>
+                    Workout Plan
+                </h3>
+
+                <p>
+
+                    Get recommended exercises and physical activities
+                    for faster recovery.
+
+                </p>
+
+            </div>
+
+
+            <!-- SERVICE 6 -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-file-medical"></i>
+
+                </div>
+
+                <h3>
+                    Health Report
+                </h3>
+
+                <p>
+
+                    Download a complete prediction report with
+                    recommendations.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURES
+====================================================== -->
+
+<section class="features">
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <h2>
+                Our Healthcare Services
+            </h2>
+
+            <p>
+
+                We provide intelligent disease prediction and
+                personalized healthcare recommendations.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+
+            <div class="feature-card">
+
+                <i class="fa-solid fa-stethoscope"></i>
+
+                <h3>
+                    Disease Prediction
+                </h3>
+
+                <p>
+
+                    Predict diseases based on clinical symptoms using
+                    Machine Learning.
+
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <i class="fa-solid fa-pills"></i>
+
+                <h3>
+                    Medication
+                </h3>
+
+                <p>
+
+                    Get medicine suggestions and medical precautions.
+
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <i class="fa-solid fa-apple-whole"></i>
+
+                <h3>
+                    Healthy Diet
+                </h3>
+
+                <p>
+
+                    Personalized nutrition plans based on predicted
+                    disease.
+
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <i class="fa-solid fa-person-running"></i>
+
+                <h3>
+                    Workout Plan
+                </h3>
+
+                <p>
+
+                    Recommended exercises for faster recovery and
+                    wellness.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+====================================================== -->
+
+<section class="how-it-works">
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <h2>
+                How It Works
+            </h2>
+
+            <p>
+
+                Get personalized healthcare recommendations in four
+                simple steps.
+
+            </p>
+
+        </div>
+
+
+        <div class="steps">
+
+
+            <!-- STEP 1 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    1
+                </div>
+
+                <i class="fa-solid fa-notes-medical"></i>
+
+                <h3>
+                    Select Symptoms
+                </h3>
+
+                <p>
+
+                    Choose the symptoms you are currently experiencing.
+
+                </p>
+
+            </div>
+
+
+            <div class="step-arrow">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    2
+                </div>
+
+                <i class="fa-solid fa-brain"></i>
+
+                <h3>
+                    ML Analysis
+                </h3>
+
+                <p>
+
+                    Our trained Machine Learning model analyzes your
+                    symptoms.
+
+                </p>
+
+            </div>
+
+
+            <div class="step-arrow">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    3
+                </div>
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                <h3>
+                    Disease Prediction
+                </h3>
+
+                <p>
+
+                    The system predicts the most probable disease.
+
+                </p>
+
+            </div>
+
+
+            <div class="step-arrow">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+
+            <!-- STEP 4 -->
+
+            <div class="step">
+
+                <div class="step-number">
+                    4
+                </div>
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+                <h3>
+                    Healthcare Advice
+                </h3>
+
+                <p>
+
+                    Receive medications, diet plans, workouts and
+                    specialist recommendations.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WHY CHOOSE US
+====================================================== -->
+
+<section class="why-us">
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <h2>
+                Why Choose HealthPredict?
+            </h2>
+
+            <p>
+
+                We combine Machine Learning with preventive healthcare
+                to help users make informed health decisions.
+
+            </p>
+
+        </div>
+
+
+        <div class="why-grid">
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                </div>
+
+                <h3>
+                    AI Disease Prediction
+                </h3>
+
+                <p>
+
+                    Predict diseases using Machine Learning algorithms
+                    trained on clinical symptom datasets.
+
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-shield-heart"></i>
+
+                </div>
+
+                <h3>
+                    Preventive Healthcare
+                </h3>
+
+                <p>
+
+                    Receive preventive measures before the disease
+                    becomes severe.
+
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                </div>
+
+                <h3>
+                    Personalized Diet
+                </h3>
+
+                <p>
+
+                    Get disease-specific nutrition plans to support
+                    healthy living.
+
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-person-running"></i>
+
+                </div>
+
+                <h3>
+                    Workout Plans
+                </h3>
+
+                <p>
+
+                    Stay active with recommended exercises suitable
+                    for your health condition.
+
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-file-medical"></i>
+
+                </div>
+
+                <h3>
+                    Health Reports
+                </h3>
+
+                <p>
+
+                    Download detailed prediction reports including
+                    precautions, medications, and specialist suggestions.
+
+                </p>
+
+            </div>
+
+
+            <div class="why-card">
+
+                <div class="why-icon">
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                </div>
+
+                <h3>
+                    Specialist Guidance
+                </h3>
+
+                <p>
+
+                    Find the appropriate medical specialist for
+                    consultation based on the predicted disease.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     DISEASE CATEGORIES
+====================================================== -->
+
+<section class="disease-section">
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <h2>
+                Disease Categories
+            </h2>
+
+            <p>
+
+                Predict a wide range of diseases and receive personalized
+                healthcare recommendations.
+
+            </p>
+
+        </div>
+
+
+        <div class="disease-grid">
+
+
+            <div class="disease-card">
+
+                <div class="disease-icon">
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+                </div>
+
+                <h3>
+                    Heart Diseases
+                </h3>
+
+                <p>
+
+                    Predict cardiovascular diseases using clinical
+                    symptoms.
+
+                </p>
+
+            </div>
+
+
+            <div class="disease-card">
+
+                <div class="disease-icon">
+
+                    <i class="fa-solid fa-lungs"></i>
+
+                </div>
+
+                <h3>
+                    Respiratory Diseases
+                </h3>
+
+                <p>
+
+                    Detect asthma, pneumonia and respiratory infections.
+
+                </p>
+
+            </div>
+
+
+            <div class="disease-card">
+
+                <div class="disease-icon">
+
+                    <i class="fa-solid fa-virus"></i>
+
+                </div>
+
+                <h3>
+                    Infectious Diseases
+                </h3>
+
+                <p>
+
+                    Identify diseases like malaria, dengue and typhoid.
+
+                </p>
+
+            </div>
+
+
+            <div class="disease-card">
+
+                <div class="disease-icon">
+
+                    <i class="fa-solid fa-droplet"></i>
+
+                </div>
+
+                <h3>
+                    Diabetes
+                </h3>
+
+                <p>
+
+                    Early detection of diabetes based on symptoms.
+
+                </p>
+
+            </div>
+
+
+            <div class="disease-card">
+
+                <div class="disease-icon">
+
+                    <i class="fa-solid fa-head-side-virus"></i>
+
+                </div>
+
+                <h3>
+                    Neurological Disorders
+                </h3>
+
+                <p>
+
+                    Detect migraines and other neurological conditions.
+
+                </p>
+
+            </div>
+
+
+            <div class="disease-card">
+
+                <div class="disease-icon">
+
+                    <i class="fa-solid fa-temperature-high"></i>
+
+                </div>
+
+                <h3>
+                    Fever & Viral Diseases
+                </h3>
+
+                <p>
+
+                    Identify common viral and seasonal fever-related
+                    illnesses.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROJECT STATISTICS
+====================================================== -->
+
+<section class="statistics">
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <h2>
+                Our Platform
+            </h2>
+
+            <p>
+
+                HealthPredict combines Machine Learning and preventive
+                healthcare to provide intelligent health insights.
+
+            </p>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+
+            <!-- DISEASES -->
+
+            <div class="stats-card">
+
+                <i class="fa-solid fa-virus"></i>
+
+                <h2 class="counter" data-target="50">
+                    0
+                </h2>
+
+                <p>
+                    Diseases Covered
+                </p>
+
+            </div>
+
+
+            <!-- REGISTERED USERS -->
+
+            <div class="stats-card">
+
+                <i class="fa-solid fa-user-group"></i>
+
+                <h2
+                    class="counter"
+                    data-target="{{ total_users|default(0) }}">
+
+                    0
+
+                </h2>
+
+                <p>
+                    Registered Users
+                </p>
+
+            </div>
+
+
+            <!-- MACHINE LEARNING -->
+
+            <div class="stats-card">
+
+                <i class="fa-solid fa-brain"></i>
+
+                <h2>
+                    ML
+                </h2>
+
+                <p>
+                    Powered Prediction
+                </p>
+
+            </div>
+
+
+            <!-- SPECIALIST CATEGORIES -->
+
+            <div class="stats-card">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+                <h2 class="counter" data-target="20">
+                    0
+                </h2>
+
+                <p>
+                    Specialist Categories
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TESTIMONIALS / SAMPLE USER FEEDBACK
+====================================================== -->
+
+<section class="testimonials">
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <span class="section-tag">
+                Sample Feedback
+            </span>
+
+            <h2>
+                What Users Say
+            </h2>
+
+            <p>
+
+                Example feedback representing how users may experience
+                the HealthPredict platform.
+
+            </p>
+
+        </div>
+
+
+        <div class="testimonial-grid">
+
+
+            <!-- TESTIMONIAL 1 -->
+
+            <div class="testimonial-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+
+                    "The prediction system is simple to use and presents
+                    healthcare information in an easy-to-understand way.
+                    The diet and exercise suggestions are especially useful."
+
+                </p>
+
+
+                <div class="user">
+
+                    <img
+                        src="{{ url_for('static', filename='images/user1.jpg') }}"
+                        alt="Sample User">
+
+                    <div>
+
+                        <h4>
+                            Rahul
+                        </h4>
+
+                        <span>
+                            Sample Student Feedback
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TESTIMONIAL 2 -->
+
+            <div class="testimonial-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+
+                    "The healthcare platform provides a clean interface
+                    and organizes prediction results and recommendations
+                    in a simple format."
+
+                </p>
+
+
+                <div class="user">
+
+                    <img
+                        src="{{ url_for('static', filename='images/user2.jpg') }}"
+                        alt="Sample User">
+
+                    <div>
+
+                        <h4>
+                            Priya
+                        </h4>
+
+                        <span>
+                            Sample User Feedback
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TESTIMONIAL 3 -->
+
+            <div class="testimonial-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+
+                    "HealthPredict demonstrates how Machine Learning can
+                    be integrated with preventive healthcare and
+                    personalized recommendations."
+
+                </p>
+
+
+                <div class="user">
+
+                    <img
+                        src="{{ url_for('static', filename='images/user3.jpg') }}"
+                        alt="Sample User">
+
+                    <div>
+
+                        <h4>
+                            Ankit
+                        </h4>
+
+                        <span>
+                            Sample Project Feedback
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DEMO NOTICE -->
+
+        <p class="testimonial-note">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            The testimonials shown above are sample/demo feedback
+            included for presentation purposes and do not represent
+            verified customer reviews.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CALL TO ACTION
+====================================================== -->
+
+<section class="cta">
+
+    <div class="container">
+
+
+        <div class="cta-content">
+
+
+            <div class="cta-text">
+
+                <h2>
+                    Take Charge of Your Health Today
+                </h2>
+
+                <p>
+
+                    Start exploring disease prediction and receive
+                    personalized healthcare recommendations including
+                    diet plans, medications, precautions, and specialist
+                    guidance.
+
+                </p>
+
+
+                <div class="cta-buttons">
+
+                    <a
+                        href="{{ url_for('prediction') }}"
+                        class="btn primary-btn">
+
+                        Predict Disease
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('register') }}"
+                        class="btn secondary-btn">
+
+                        Create Account
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="cta-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/doctor2.png') }}"
+                    alt="Healthcare Doctor">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+
+        <div class="footer-grid">
+
+
+            <!-- ABOUT -->
+
+            <div>
+
+                <h3>
+                    HealthPredict
+                </h3>
+
+                <p>
+
+                    AI-powered disease prediction and preventive
+                    healthcare recommendation system.
+
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div>
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="{{ url_for('index') }}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('about') }}">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('prediction') }}">
+                            Prediction
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('contact') }}">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- SERVICES -->
+
+            <div>
+
+                <h3>
+                    Services
+                </h3>
+
+                <ul>
+
+                    <li>
+                        Disease Prediction
+                    </li>
+
+                    <li>
+                        Diet Plans
+                    </li>
+
+                    <li>
+                        Workout Plans
+                    </li>
+
+                    <li>
+                        Health Reports
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div>
+
+                <h3>
+                    Contact
+                </h3>
+
+                <p>
+                    Email: support@healthpredict.com
+                </p>
+
+                <p>
+                    Phone: +91 9876543210
+                </p>
+
+
+                <div class="social-icons">
+
+                    <a href="#">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <p class="copyright">
+
+            © 2026 HealthPredict.
+            Designed & Developed by Sneha Barik,
+            Swetapadma Sahu & Arpita Sasmal.
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     BACK TO TOP
+====================================================== -->
+
+<button id="topBtn">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+
+
+<!-- =====================================================
+     HOME JAVASCRIPT
+====================================================== -->
+
+<script
+    src="{{ url_for('static', filename='js/home.js') }}">
+</script>
+```
+
+</body>
+
+</html>

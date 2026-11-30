@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | HealthPredict</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ===================== NAVBAR ===================== -->
+
+    <header class="dashboard-navbar">
+
+        <a href="{{ url_for('index') }}" class="logo">
+
+            <img
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="HealthPredict Logo">
+
+            <span>HealthPredict</span>
+
+        </a>
+
+        <nav>
+
+            <a href="{{ url_for('dashboard') }}" class="active">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('prediction') }}">
+                Prediction
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                History
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                Profile
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ===================== WELCOME ===================== -->
+
+    <section class="welcome-section">
+
+        <div class="container">
+
+            <div class="welcome-content">
+
+                <div>
+
+                    <h1>
+
+                        Welcome,
+
+                        <span>{{ user_name if user_name else "User" }} 👋</span>
+
+                    </h1>
+
+                    <p>
+
+                        We hope you're having a healthy day.
+                        Monitor your health, predict diseases early,
+                        and receive personalized healthcare recommendations.
+
+                    </p>
+
+                </div>
+
+                <img
+                    src="{{ url_for('static', filename='images/dashboard_doctor.png') }}"
+                    alt="Dashboard">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================== STATISTICS ===================== -->
+
+    <section class="dashboard-stats">
+
+        <div class="container">
+
+            <div class="stats-grid">
+
+                <div class="stats-card">
+
+                    <i class="fa-solid fa-notes-medical"></i>
+
+                    <h2>
+                        {{ total_predictions if total_predictions else 0 }}
+                    </h2>
+
+                    <p>Total Predictions</p>
+
+                </div>
+
+                <div class="stats-card">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <h2>97.62%</h2>
+
+                    <p>Model Accuracy</p>
+
+                </div>
+
+                <div class="stats-card">
+
+                    <i class="fa-solid fa-file-arrow-down"></i>
+
+                    <h2>
+                        {{ reports if reports else 0 }}
+                    </h2>
+
+                    <p>Reports Downloaded</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================== PREDICTION CARD ===================== -->
+
+    <section class="dashboard-main">
+
+        <div class="container">
+
+            <div class="prediction-card">
+
+                <div class="prediction-content">
+
+                    <h2>
+                        Predict Disease Using Clinical Symptoms
+                    </h2>
+
+                    <p>
+
+                        Enter your symptoms to receive
+                        AI-powered disease prediction,
+                        preventive healthcare recommendations,
+                        diet suggestions,
+                        medications,
+                        workout plans,
+                        and specialist recommendations.
+
+                    </p>
+
+                    <a href="{{ url_for('prediction') }}"
+                       class="btn primary-btn">
+
+                        Start Prediction
+
+                    </a>
+
+                </div>
+
+                <div class="prediction-image">
+
+                    <img
+                        src="{{ url_for('static', filename='images/dashboard_doctor.png') }}"
+                        alt="Prediction">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================== DASHBOARD BOXES ===================== -->
+
+    <section class="dashboard-boxes">
+
+        <div class="container">
+
+            <div class="dashboard-grid">
+
+                <!-- Recent Prediction -->
+
+                <div class="dashboard-box">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    <h3>Recent Prediction</h3>
+
+                    <p>
+
+                        {% if recent_prediction %}
+
+                            {{ recent_prediction["disease"] }}
+
+                        {% else %}
+
+                            No prediction available.
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+
+                <!-- Health Tip -->
+
+                <div class="dashboard-box">
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+                    <h3>Today's Health Tip</h3>
+
+                    <p>
+
+                        Drink plenty of water,
+                        eat fresh fruits and vegetables,
+                        sleep at least 7–8 hours,
+                        and exercise regularly.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Specialist -->
+
+                <div class="dashboard-box">
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                    <h3>Recommended Specialist</h3>
+
+                    <p>
+
+                        {% if specialist %}
+
+                            {{ specialist }}
+
+                        {% else %}
+
+                            Physician
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================== QUICK ACTIONS ===================== -->
+
+    <section class="quick-actions">
+
+        <div class="container">
+
+            <h2>
+                Quick Actions
+            </h2>
+
+            <div class="action-grid">
+
+                <a href="{{ url_for('prediction') }}"
+                   class="action-card">
+
+                    <i class="fa-solid fa-stethoscope"></i>
+
+                    <h4>Predict Disease</h4>
+
+                </a>
+
+
+                <a href="{{ url_for('history') }}"
+                   class="action-card">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    <h4>Prediction History</h4>
+
+                </a>
+
+
+                <a href="{{ url_for('download_report') }}"
+                   class="action-card">
+
+                    <i class="fa-solid fa-file-medical"></i>
+
+                    <h4>Download Reports</h4>
+
+                </a>
+
+
+                <a href="{{ url_for('profile') }}"
+                   class="action-card">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <h4>My Profile</h4>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================== FOOTER ===================== -->
+
+    <footer class="dashboard-footer">
+
+        <p>
+
+            © 2026 HealthPredict |
+            AI-Powered Disease Prediction &
+            Preventive Healthcare Recommendation System
+
+        </p>
+
+    </footer>
+
+
+    <!-- Dashboard JS -->
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | HealthPredict</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Contact CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/contact.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="header">
+
+    <div class="container">
+
+        <nav class="navbar">
+
+
+            <!-- LOGO -->
+
+            <a href="{{ url_for('index') }}" class="logo">
+
+                <img
+                    src="{{ url_for('static', filename='images/logo.png') }}"
+                    alt="HealthPredict Logo">
+
+                <span>HealthPredict</span>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <ul class="nav-menu">
+
+                <li>
+                    <a href="{{ url_for('index') }}">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('prediction') }}">
+                        Disease Prediction
+                    </a>
+                </li>
+ {% if session.get("user_id") %}
+    <li>
+        <a href="{{ url_for('profile') }}">
+            My Profile
+        </a>
+    </li>
+    {% endif %}
+                <li>
+                    <a href="{{ url_for('recommendation') }}">
+                        Recommendations
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('contact') }}"
+                       class="active">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <!-- NAVIGATION BUTTONS -->
+
+            <div class="nav-buttons">
+
+                {% if session.get("user_id") %}
+<a href="{{ url_for('profile') }}"
+   class="btn secondary-btn">
+    Profile
+</a>
+                    <a href="{{ url_for('dashboard') }}"
+                       class="btn secondary-btn">
+                        Dashboard
+                    </a>
+
+                    <a href="{{ url_for('logout') }}"
+                       class="btn primary-btn">
+                        Logout
+                    </a>
+
+                {% elif session.get("admin_id") %}
+
+                    <a href="{{ url_for('admin_dashboard') }}"
+                       class="btn secondary-btn">
+                        Admin Dashboard
+                    </a>
+
+                    <a href="{{ url_for('logout') }}"
+                       class="btn primary-btn">
+                        Logout
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('login') }}"
+                       class="btn secondary-btn">
+                        Login
+                    </a>
+
+                    <a href="{{ url_for('register') }}"
+                       class="btn primary-btn">
+                        Register
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- MOBILE MENU -->
+
+            <button class="menu-toggle"
+                    type="button"
+                    aria-label="Open navigation menu">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     FLASH MESSAGES
+===================================================== -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        <div class="flash-container">
+
+            {% for category, message in messages %}
+
+                <div class="flash-message {{ category }}">
+
+                    {% if category == "success" %}
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    {% else %}
+
+                        <i class="fa-solid fa-circle-exclamation"></i>
+
+                    {% endif %}
+
+                    <span>{{ message }}</span>
+
+                    <button type="button"
+                            onclick="this.parentElement.remove()">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+{% endwith %}
+
+
+
+<!-- =====================================================
+     CONTACT HERO
+===================================================== -->
+
+<section class="contact-hero">
+
+    <div class="contact-blob blob-one"></div>
+    <div class="contact-blob blob-two"></div>
+
+    <div class="container">
+
+        <div class="contact-hero-content">
+
+            <div class="contact-hero-icon">
+
+                <i class="fa-solid fa-headset"></i>
+
+            </div>
+
+            <span class="contact-tag">
+
+                We're Here to Help
+
+            </span>
+
+            <h1>
+
+                Let's Connect With
+
+                <span>HealthPredict</span>
+
+            </h1>
+
+            <p>
+
+                Have a question, suggestion, or need assistance?
+
+                Our team is here to help you get the most from
+
+                your intelligent healthcare experience.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTACT MAIN SECTION
+===================================================== -->
+
+<section class="contact-section">
+
+    <div class="container">
+
+        <div class="contact-grid">
+
+
+            <!-- =================================================
+                 LEFT INFORMATION
+            ================================================== -->
+
+            <div class="contact-info">
+
+                <span class="section-tag">
+
+                    CONTACT US
+
+                </span>
+
+                <h2>
+
+                    We're Here For You
+
+                </h2>
+
+                <p class="contact-description">
+
+                    Whether you have questions about disease prediction,
+
+                    healthcare recommendations, your account, or the
+
+                    HealthPredict platform, we'd love to hear from you.
+
+                </p>
+
+
+                <!-- CONTACT CARDS -->
+
+                <div class="contact-info-list">
+
+
+                    <!-- EMAIL -->
+
+                    <div class="contact-info-card">
+
+                        <div class="contact-icon">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                        </div>
+
+                        <div class="contact-card-content">
+
+                            <span>Email Us</span>
+
+                            <h3>
+
+                                support@healthpredict.com
+
+                            </h3>
+
+                            <p>
+
+                                Send us your questions anytime.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="contact-info-card">
+
+                        <div class="contact-icon">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                        </div>
+
+                        <div class="contact-card-content">
+
+                            <span>Call Us</span>
+
+                            <h3>
+
+                                +91 9876543210
+
+                            </h3>
+
+                            <p>
+
+                                Available during support hours.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOCATION -->
+
+                    <div class="contact-info-card">
+
+                        <div class="contact-icon">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                        </div>
+
+                        <div class="contact-card-content">
+
+                            <span>Location</span>
+
+                            <h3>
+
+                                India
+
+                            </h3>
+
+                            <p>
+
+                                HealthPredict Healthcare Platform
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUPPORT -->
+
+                    <div class="contact-info-card">
+
+                        <div class="contact-icon">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                        </div>
+
+                        <div class="contact-card-content">
+
+                            <span>Support Hours</span>
+
+                            <h3>
+
+                                Monday – Friday
+
+                            </h3>
+
+                            <p>
+
+                                9:00 AM – 6:00 PM
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- SOCIAL -->
+
+                <div class="contact-social">
+
+                    <h3>
+
+                        Follow HealthPredict
+
+                    </h3>
+
+                    <p>
+
+                        Stay connected with us.
+
+                    </p>
+
+                    <div class="social-icons">
+
+                        <a href="#" aria-label="Facebook">
+
+                            <i class="fab fa-facebook-f"></i>
+
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+
+                            <i class="fab fa-instagram"></i>
+
+                        </a>
+
+                        <a href="#" aria-label="LinkedIn">
+
+                            <i class="fab fa-linkedin-in"></i>
+
+                        </a>
+
+                        <a href="#" aria-label="GitHub">
+
+                            <i class="fab fa-github"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CONTACT FORM
+            ================================================== -->
+
+            <div class="contact-form-container">
+
+
+                <div class="form-header">
+
+                    <div class="form-icon">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="section-tag">
+
+                            SEND A MESSAGE
+
+                        </span>
+
+                        <h2>
+
+                            How Can We Help?
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <p class="form-description">
+
+                    Fill out the form below and our support team
+
+                    will get back to you as soon as possible.
+
+                </p>
+
+
+                <form method="POST"
+                      action="{{ url_for('contact') }}"
+                      class="contact-form">
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+                        <label for="name">
+
+                            Full Name
+
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your full name"
+                                value="{{ request.form.get('name', '') }}"
+                                autocomplete="name"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+
+                            Email Address
+
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email address"
+                                value="{{ request.form.get('email', '') }}"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBJECT -->
+
+                    <div class="form-group">
+
+                        <label for="subject">
+
+                            Subject
+
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-tag"></i>
+
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                placeholder="What can we help you with?"
+                                value="{{ request.form.get('subject', '') }}"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="form-group">
+
+                        <label for="message">
+
+                            Message
+
+                        </label>
+
+                        <div class="textarea-wrapper">
+
+                            <i class="fa-solid fa-message"></i>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="6"
+                                placeholder="Write your message here..."
+                                required>{{ request.form.get('message', '') }}</textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        type="submit"
+                        class="btn primary-btn submit-btn">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Send Message
+
+                    </button>
+
+                    <p class="form-note">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        Your information is kept secure.
+
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     QUICK HELP
+===================================================== -->
+
+<section class="quick-help">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span class="section-tag">
+
+                QUICK HELP
+
+            </span>
+
+            <h2>
+
+                Looking For Something?
+
+            </h2>
+
+            <p>
+
+                Explore HealthPredict or get started with our
+
+                intelligent healthcare tools.
+
+            </p>
+
+        </div>
+
+
+        <div class="help-grid">
+
+
+            <!-- PREDICTION -->
+
+            <a href="{{ url_for('prediction') }}"
+               class="help-card">
+
+                <div class="help-icon">
+
+                    <i class="fa-solid fa-stethoscope"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>
+
+                        Disease Prediction
+
+                    </h3>
+
+                    <p>
+
+                        Analyze your symptoms using our ML-powered
+
+                        prediction system.
+
+                    </p>
+
+                </div>
+
+                <i class="fa-solid fa-arrow-right help-arrow"></i>
+
+            </a>
+
+
+            <!-- RECOMMENDATION -->
+
+            <a href="{{ url_for('recommendation') }}"
+               class="help-card">
+
+                <div class="help-icon">
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>
+
+                        Health Recommendations
+
+                    </h3>
+
+                    <p>
+
+                        Explore personalized healthcare guidance
+
+                        and wellness recommendations.
+
+                    </p>
+
+                </div>
+
+                <i class="fa-solid fa-arrow-right help-arrow"></i>
+
+            </a>
+
+
+            <!-- ACCOUNT -->
+
+            {% if session.get("user_id") %}
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="help-card">
+
+                    <div class="help-icon">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+
+                            My Dashboard
+
+                        </h3>
+
+                        <p>
+
+                            View your account and health activity.
+
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right help-arrow"></i>
+
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('register') }}"
+                   class="help-card">
+
+                    <div class="help-icon">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+
+                            Create an Account
+
+                        </h3>
+
+                        <p>
+
+                            Register to access personalized
+
+                            healthcare features.
+
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right help-arrow"></i>
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FAQ
+===================================================== -->
+
+<section class="contact-faq">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span class="section-tag">
+
+                FAQ
+
+            </span>
+
+            <h2>
+
+                Frequently Asked Questions
+
+            </h2>
+
+            <p>
+
+                Find quick answers to common questions
+
+                about HealthPredict.
+
+            </p>
+
+        </div>
+
+
+        <div class="faq-grid">
+
+
+            <!-- FAQ 1 -->
+
+            <div class="faq-card">
+
+                <div class="faq-icon">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                </div>
+
+                <h3>
+
+                    How does disease prediction work?
+
+                </h3>
+
+                <p>
+
+                    HealthPredict analyzes selected symptoms using
+
+                    a trained Machine Learning model to predict
+
+                    a possible disease.
+
+                </p>
+
+            </div>
+
+
+            <!-- FAQ 2 -->
+
+            <div class="faq-card">
+
+                <div class="faq-icon">
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                </div>
+
+                <h3>
+
+                    Does HealthPredict replace a doctor?
+
+                </h3>
+
+                <p>
+
+                    No. HealthPredict is designed as an educational
+
+                    and preventive healthcare support system and
+
+                    does not replace professional medical advice.
+
+                </p>
+
+            </div>
+
+
+            <!-- FAQ 3 -->
+
+            <div class="faq-card">
+
+                <div class="faq-icon">
+
+                    <i class="fa-solid fa-shield-heart"></i>
+
+                </div>
+
+                <h3>
+
+                    Is my information secure?
+
+                </h3>
+
+                <p>
+
+                    User passwords are securely hashed before being
+
+                    stored. Always avoid sharing sensitive medical
+
+                    information unnecessarily.
+
+                </p>
+
+            </div>
+
+
+            <!-- FAQ 4 -->
+
+            <div class="faq-card">
+
+                <div class="faq-icon">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                </div>
+
+                <h3>
+
+                    How can I contact support?
+
+                </h3>
+
+                <p>
+
+                    Fill out the contact form above with your
+
+                    question or feedback and submit your message.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <!-- BRAND -->
+
+            <div>
+
+                <h3>HealthPredict</h3>
+
+                <p>
+
+                    AI-powered disease prediction and preventive
+
+                    healthcare recommendation system.
+
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="{{ url_for('index') }}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('about') }}">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('prediction') }}">
+                            Prediction
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('contact') }}">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- SERVICES -->
+
+            <div>
+
+                <h3>Services</h3>
+
+                <ul>
+
+                    <li>Disease Prediction</li>
+
+                    <li>Diet Plans</li>
+
+                    <li>Workout Plans</li>
+
+                    <li>Health Reports</li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div>
+
+                <h3>Contact</h3>
+
+                <p>
+
+                    support@healthpredict.com
+
+                </p>
+
+                <p>
+
+                    +91 9876543210
+
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="#">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <p class="copyright">
+
+            © 2026 HealthPredict.
+
+            Designed & Developed by Sneha Barik,
+
+            Swetapadma Sahu & Arpita Sasmal.
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     BACK TO TOP
+===================================================== -->
+
+<button id="topBtn"
+        type="button"
+        aria-label="Back to top">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+
+
+<!-- CONTACT JS -->
+
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+
+</body>
+
+</html>
+

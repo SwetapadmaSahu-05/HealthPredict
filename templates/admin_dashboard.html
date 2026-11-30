@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | HealthPredict</title>
+
+    <!-- =====================================================
+         ADMIN DASHBOARD CSS
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin_dashboard.css') }}">
+
+    <!-- =====================================================
+         GOOGLE FONT
+    ====================================================== -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     ADMIN DASHBOARD WRAPPER
+========================================================== -->
+
+<div class="admin-wrapper">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="admin-sidebar"
+           id="adminSidebar">
+
+
+        <!-- =================================================
+             SIDEBAR BRAND
+        ================================================== -->
+
+        <div class="sidebar-brand">
+
+            <a href="{{ url_for('index') }}"
+               class="brand-link">
+
+                <div class="brand-logo">
+
+                    <span>H</span>
+
+                </div>
+
+                <div class="brand-text">
+
+                    <h2>HealthPredict</h2>
+
+                    <span>ADMIN PANEL</span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- =================================================
+             ADMIN PROFILE
+        ================================================== -->
+
+        <div class="sidebar-admin">
+
+            <div class="admin-avatar">
+
+                {{ admin_name[0]|upper }}
+
+            </div>
+
+            <div class="admin-info">
+
+                <strong>
+                    {{ admin_name }}
+                </strong>
+
+                <span>
+                    Administrator
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             NAVIGATION
+        ================================================== -->
+
+        <nav class="admin-navigation">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <!-- Dashboard -->
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="nav-item active">
+
+                <span class="nav-icon">
+                    ◈
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <!-- Users -->
+
+            <a href="#users"
+               class="nav-item">
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                <span>
+                    Users
+                </span>
+
+            </a>
+
+
+            <!-- Diseases -->
+
+            <a href="#diseases"
+               class="nav-item">
+
+                <span class="nav-icon">
+                    ✚
+                </span>
+
+                <span>
+                    Diseases
+                </span>
+
+            </a>
+
+
+            <!-- Symptoms -->
+
+            <a href="#symptoms"
+               class="nav-item">
+
+                <span class="nav-icon">
+                    ◉
+                </span>
+
+                <span>
+                    Symptoms
+                </span>
+
+            </a>
+
+
+            <!-- Predictions -->
+
+            <a href="#predictions"
+               class="nav-item">
+
+                <span class="nav-icon">
+                    ◫
+                </span>
+
+                <span>
+                    Predictions
+                </span>
+
+            </a>
+
+
+            <!-- Reports -->
+
+            <a href="#reports"
+               class="nav-item">
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                <span>
+                    Reports
+                </span>
+
+            </a>
+
+
+            <p class="nav-title secondary-title">
+                SYSTEM
+            </p>
+
+
+            <!-- Settings -->
+
+            <a href="#settings"
+               class="nav-item">
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                <span>
+                    Settings
+                </span>
+
+            </a>
+
+
+            <!-- View Website -->
+
+            <a href="{{ url_for('home') }}"
+               class="nav-item">
+
+                <span class="nav-icon">
+                    ↗
+                </span>
+
+                <span>
+                    View Website
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- =================================================
+             SIDEBAR FOOTER
+        ================================================== -->
+
+        <div class="sidebar-footer">
+
+            <a href="{{ url_for('logout') }}"
+               class="logout-button"
+               id="logoutButton">
+
+                <span class="nav-icon">
+                    ⇥
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="admin-main">
+
+
+        <!-- =================================================
+             TOP HEADER
+        ================================================== -->
+
+        <header class="admin-header">
+
+
+            <div class="header-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button">
+
+                    ☰
+
+                </button>
+
+
+                <div>
+
+                    <p class="breadcrumb">
+                        Admin Panel
+                    </p>
+
+                    <h1>
+                        Dashboard
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 HEADER RIGHT
+            ================================================== -->
+
+            <div class="header-right">
+
+
+                <!-- Notification -->
+
+                <button class="header-icon"
+                        type="button"
+                        title="Notifications">
+
+                    🔔
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <!-- Admin Profile -->
+
+                <div class="header-profile"
+                     id="profileToggle">
+
+
+                    <div class="header-avatar">
+
+                        {{ admin_name[0]|upper }}
+
+                    </div>
+
+
+                    <div class="header-profile-info">
+
+                        <strong>
+                            {{ admin_name }}
+                        </strong>
+
+                        <span>
+                            Admin
+                        </span>
+
+                    </div>
+
+
+                    <span class="profile-arrow">
+                        ▾
+                    </span>
+
+
+                    <!-- Profile Dropdown -->
+
+                    <div class="profile-dropdown"
+                         id="profileDropdown">
+
+                        <div class="dropdown-header">
+
+                            <strong>
+                                {{ admin_name }}
+                            </strong>
+
+                            <span>
+                                Administrator
+                            </span>
+
+                        </div>
+
+
+                        <a href="#settings">
+                            ⚙ &nbsp; Settings
+                        </a>
+
+
+                        <a href="{{ url_for('home') }}">
+                            ↗ &nbsp; Visit Website
+                        </a>
+
+
+                        <div class="dropdown-divider"></div>
+
+
+                        <a href="{{ url_for('logout') }}"
+                           class="dropdown-logout">
+
+                            ⇥ &nbsp; Logout
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
+
+        <section class="dashboard-content">
+
+
+            <!-- =================================================
+                 WELCOME SECTION
+            ================================================== -->
+
+            <div class="welcome-section">
+
+                <div>
+
+                    <span class="welcome-label">
+                        ADMINISTRATOR PANEL
+                    </span>
+
+                    <h2>
+                        Welcome back, {{ admin_name }} 👋
+                    </h2>
+
+                    <p>
+                        Monitor and manage your HealthPredict
+                        healthcare platform from one place.
+                    </p>
+
+                </div>
+
+
+                <div class="date-card">
+
+                    <span>
+                        TODAY
+                    </span>
+
+                    <strong id="currentDate">
+                        Loading...
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS CARDS
+            ================================================== -->
+
+            <div class="statistics-grid">
+
+
+                <!-- Total Users -->
+
+                <div class="stat-card users-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            ♙
+                        </div>
+
+                        <span class="stat-badge positive">
+                            Active
+                        </span>
+
+                    </div>
+
+                    <div class="stat-number">
+    {{ total_users }}
+</div>
+
+                    <p>
+                        Total Users
+                    </p>
+
+                    <div class="stat-footer">
+                        Registered accounts
+                    </div>
+
+                </div>
+
+
+
+                <!-- Predictions -->
+
+                <div class="stat-card prediction-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            ◫
+                        </div>
+
+                        <span class="stat-badge">
+                            Overall
+                        </span>
+
+                    </div>
+
+                    <div class="stat-value">
+                        0
+                    </div>
+
+                    <p>
+                        Total Predictions
+                    </p>
+
+                    <div class="stat-footer">
+                        Predictions generated
+                    </div>
+
+                </div>
+
+
+
+                <!-- Diseases -->
+
+                <div class="stat-card disease-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            ✚
+                        </div>
+
+                        <span class="stat-badge">
+                            Database
+                        </span>
+
+                    </div>
+
+                    <div class="stat-value">
+                        0
+                    </div>
+
+                    <p>
+                        Diseases
+                    </p>
+
+                    <div class="stat-footer">
+                        Available diseases
+                    </div>
+
+                </div>
+
+
+
+                <!-- Symptoms -->
+
+                <div class="stat-card symptom-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            ◉
+                        </div>
+
+                        <span class="stat-badge">
+                            Database
+                        </span>
+
+                    </div>
+
+                    <div class="stat-value">
+                        0
+                    </div>
+
+                    <p>
+                        Symptoms
+                    </p>
+
+                    <div class="stat-footer">
+                        Available symptoms
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 MAIN DASHBOARD GRID
+            ================================================== -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- =================================================
+                     RECENT ACTIVITY
+                ================================================== -->
+
+                <div class="dashboard-card activity-card">
+
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="card-label">
+                                SYSTEM ACTIVITY
+                            </span>
+
+                            <h3>
+                                Recent Activity
+                            </h3>
+
+                        </div>
+
+                        <button class="view-all-button"
+                                type="button">
+
+                            View All
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="activity-list">
+
+
+                        <!-- Activity 1 -->
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon user">
+                                ♙
+                            </div>
+
+                            <div class="activity-content">
+
+                                <strong>
+                                    User Management
+                                </strong>
+
+                                <span>
+                                    User activity will appear here.
+                                </span>
+
+                            </div>
+
+                            <time>
+                                —
+                            </time>
+
+                        </div>
+
+
+                        <!-- Activity 2 -->
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon prediction">
+                                ◫
+                            </div>
+
+                            <div class="activity-content">
+
+                                <strong>
+                                    Disease Prediction
+                                </strong>
+
+                                <span>
+                                    Prediction activity will appear here.
+                                </span>
+
+                            </div>
+
+                            <time>
+                                —
+                            </time>
+
+                        </div>
+
+
+                        <!-- Activity 3 -->
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon database">
+                                ✚
+                            </div>
+
+                            <div class="activity-content">
+
+                                <strong>
+                                    Database
+                                </strong>
+
+                                <span>
+                                    Database activity will appear here.
+                                </span>
+
+                            </div>
+
+                            <time>
+                                —
+                            </time>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     QUICK ACTIONS
+                ================================================== -->
+
+                <div class="dashboard-card quick-card">
+
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="card-label">
+                                MANAGEMENT
+                            </span>
+
+                            <h3>
+                                Quick Actions
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-actions">
+
+
+                        <button class="quick-action"
+                                type="button"
+                                data-target="users">
+
+                            <span class="quick-icon">
+                                ♙
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Manage Users
+                                </strong>
+
+                                <span>
+                                    View registered users
+                                </span>
+
+                            </div>
+
+                            <b>
+                                →
+                            </b>
+
+                        </button>
+
+
+                        <button class="quick-action"
+                                type="button"
+                                data-target="diseases">
+
+                            <span class="quick-icon">
+                                ✚
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Manage Diseases
+                                </strong>
+
+                                <span>
+                                    Add or edit diseases
+                                </span>
+
+                            </div>
+
+                            <b>
+                                →
+                            </b>
+
+                        </button>
+
+
+                        <button class="quick-action"
+                                type="button"
+                                data-target="symptoms">
+
+                            <span class="quick-icon">
+                                ◉
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    Manage Symptoms
+                                </strong>
+
+                                <span>
+                                    Update symptom database
+                                </span>
+
+                            </div>
+
+                            <b>
+                                →
+                            </b>
+
+                        </button>
+
+
+                        <button class="quick-action"
+                                type="button"
+                                data-target="predictions">
+
+                            <span class="quick-icon">
+                                ◫
+                            </span>
+
+                            <div>
+
+                                <strong>
+                                    View Predictions
+                                </strong>
+
+                                <span>
+                                    Monitor predictions
+                                </span>
+
+                            </div>
+
+                            <b>
+                                →
+                            </b>
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DISEASE STATISTICS
+            ================================================== -->
+
+            <div class="dashboard-card disease-statistics"
+                 id="diseases">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            ANALYTICS
+                        </span>
+
+                        <h3>
+                            Prediction Overview
+                        </h3>
+
+                    </div>
+
+
+                    <select class="period-select"
+                            id="periodSelect">
+
+                        <option value="7">
+                            Last 7 Days
+                        </option>
+
+                        <option value="30">
+                            Last 30 Days
+                        </option>
+
+                        <option value="90">
+                            Last 90 Days
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="chart-area">
+
+
+                    <div class="chart-placeholder">
+
+                        <div class="chart-bars">
+
+                            <div class="bar"
+                                 style="height: 35%;">
+
+                                <span>
+                                    Mon
+                                </span>
+
+                            </div>
+
+                            <div class="bar"
+                                 style="height: 55%;">
+
+                                <span>
+                                    Tue
+                                </span>
+
+                            </div>
+
+                            <div class="bar"
+                                 style="height: 40%;">
+
+                                <span>
+                                    Wed
+                                </span>
+
+                            </div>
+
+                            <div class="bar"
+                                 style="height: 70%;">
+
+                                <span>
+                                    Thu
+                                </span>
+
+                            </div>
+
+                            <div class="bar"
+                                 style="height: 50%;">
+
+                                <span>
+                                    Fri
+                                </span>
+
+                            </div>
+
+                            <div class="bar"
+                                 style="height: 80%;">
+
+                                <span>
+                                    Sat
+                                </span>
+
+                            </div>
+
+                            <div class="bar"
+                                 style="height: 60%;">
+
+                                <span>
+                                    Sun
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-message">
+
+                            <span>
+                                Prediction analytics
+                            </span>
+
+                            <p>
+                                Detailed statistics will appear
+                                once prediction records are available.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 MANAGEMENT OVERVIEW
+            ================================================== -->
+
+            <div class="management-grid">
+
+
+                <!-- Users -->
+
+                <div class="management-card"
+                     id="users">
+
+                    <div class="management-icon">
+                        ♙
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            User Management
+                        </h3>
+
+                        <p>
+                            Manage registered HealthPredict users
+                            and their accounts.
+                        </p>
+
+                    </div>
+
+                    <button type="button">
+                        Manage →
+                    </button>
+
+                </div>
+
+
+                <!-- Diseases -->
+
+                <div class="management-card"
+                     id="disease-management">
+
+                    <div class="management-icon">
+                        ✚
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Disease Management
+                        </h3>
+
+                        <p>
+                            Maintain disease information and
+                            descriptions.
+                        </p>
+
+                    </div>
+
+                    <button type="button">
+                        Manage →
+                    </button>
+
+                </div>
+
+
+                <!-- Symptoms -->
+
+                <div class="management-card"
+                     id="symptoms">
+
+                    <div class="management-icon">
+                        ◉
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Symptom Management
+                        </h3>
+
+                        <p>
+                            Maintain the symptoms used by
+                            HealthPredict.
+                        </p>
+
+                    </div>
+
+                    <button type="button">
+                        Manage →
+                    </button>
+
+                </div>
+
+
+                <!-- Predictions -->
+
+                <div class="management-card"
+                     id="predictions">
+
+                    <div class="management-icon">
+                        ◫
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Prediction Management
+                        </h3>
+
+                        <p>
+                            Monitor disease prediction activity
+                            across the platform.
+                        </p>
+
+                    </div>
+
+                    <button type="button">
+                        Manage →
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SYSTEM STATUS
+            ================================================== -->
+
+            <div class="system-status"
+                 id="settings">
+
+
+                <div class="status-title">
+
+                    <div class="status-indicator"></div>
+
+                    <div>
+
+                        <strong>
+                            System Status
+                        </strong>
+
+                        <span>
+                            HealthPredict services are running normally.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="status-items">
+
+                    <div>
+
+                        <span>
+                            Database
+                        </span>
+
+                        <strong>
+                            Connected
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            ML Model
+                        </span>
+
+                        <strong>
+                            Ready
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Server
+                        </span>
+
+                        <strong>
+                            Online
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="admin-footer">
+
+            <p>
+                © 2026 HealthPredict. Admin Panel.
+            </p>
+
+            <span>
+                AI-Powered Preventive Healthcare
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     OVERLAY FOR MOBILE SIDEBAR
+========================================================== -->
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay">
+</div>
+
+
+
+<!-- =========================================================
+     ADMIN DASHBOARD JAVASCRIPT
+========================================================== -->
+
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}">
+</script>
+
+
+</body>
+
+</html>
